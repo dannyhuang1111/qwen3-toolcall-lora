@@ -1,0 +1,104 @@
+== base_basic already complete
+== base_fewshot already complete
+== base_harness already complete
+== eval lora_basic (basic) 16:20:38
+[lora_basic] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2530.92it/s]
+  1/200 single-000 ok=True peak=5.29GB
+  11/200 single-010 ok=True peak=5.36GB
+  21/200 single-020 ok=True peak=5.36GB
+  31/200 single-030 ok=True peak=5.37GB
+  41/200 single-040 ok=True peak=5.37GB
+  51/200 single-050 ok=True peak=5.37GB
+  61/200 args-000 ok=True peak=5.37GB
+  71/200 args-010 ok=True peak=5.37GB
+  81/200 args-020 ok=True peak=5.37GB
+  91/200 args-030 ok=True peak=5.37GB
+  101/200 no_tool-000 ok=True peak=5.37GB
+  111/200 no_tool-010 ok=True peak=5.37GB
+  121/200 no_tool-020 ok=True peak=5.37GB
+  131/200 ambiguous-000 ok=True peak=5.37GB
+  141/200 ambiguous-010 ok=True peak=5.37GB
+  151/200 ambiguous-020 ok=True peak=5.37GB
+  161/200 recovery-005 ok=True peak=5.45GB
+  171/200 recovery-015 ok=True peak=5.45GB
+  181/200 multistep-000 ok=True peak=5.47GB
+  191/200 multistep-010 ok=True peak=5.48GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.9778,
+  "argument_acc": 0.9833,
+  "schema_validity": 1.0,
+  "no_tool_precision": 1.0,
+  "no_tool_recall": 0.9333,
+  "multistep_success": 0.6,
+  "task_success": 0.93,
+  "latency_median_s": 4.777,
+  "latency_p90_s": 5.407,
+  "harness_retries": 0,
+  "errors": {
+    "step0_wrong_arguments": 8,
+    "called_tool_when_not_needed": 4,
+    "wrong_arguments": 2
+  },
+  "run": "lora_basic",
+  "condition": "basic",
+  "adapter": "adapters/r8_l4_300",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.48
+}
+[watchdog] done status=ok rc=0 wall=1100s peak_rss=0.58GB min_avail=1.31GB paused=0s
+== eval lora_harness (harness) 16:38:57
+[lora_harness] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2441.70it/s]
+  1/200 single-000 ok=True peak=5.23GB
+  11/200 single-010 ok=True peak=5.36GB
+  21/200 single-020 ok=True peak=5.36GB
+  31/200 single-030 ok=True peak=5.37GB
+  41/200 single-040 ok=True peak=5.37GB
+  51/200 single-050 ok=True peak=5.37GB
+  61/200 args-000 ok=True peak=5.37GB
+  71/200 args-010 ok=True peak=5.37GB
+  81/200 args-020 ok=True peak=5.37GB
+  91/200 args-030 ok=True peak=5.37GB
+  101/200 no_tool-000 ok=True peak=5.37GB
+  111/200 no_tool-010 ok=True peak=5.37GB
+  121/200 no_tool-020 ok=True peak=5.37GB
+  131/200 ambiguous-000 ok=True peak=5.37GB
+  141/200 ambiguous-010 ok=True peak=5.37GB
+  151/200 ambiguous-020 ok=True peak=5.37GB
+  161/200 recovery-005 ok=True peak=5.45GB
+  171/200 recovery-015 ok=True peak=5.45GB
+  181/200 multistep-000 ok=True peak=5.47GB
+  191/200 multistep-010 ok=True peak=5.48GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.9778,
+  "argument_acc": 0.9833,
+  "schema_validity": 1.0,
+  "no_tool_precision": 1.0,
+  "no_tool_recall": 0.9333,
+  "multistep_success": 0.6,
+  "task_success": 0.93,
+  "latency_median_s": 4.834,
+  "latency_p90_s": 5.348,
+  "harness_retries": 2,
+  "errors": {
+    "step0_wrong_arguments": 8,
+    "called_tool_when_not_needed": 4,
+    "wrong_arguments": 2
+  },
+  "run": "lora_harness",
+  "condition": "harness",
+  "adapter": "adapters/r8_l4_300",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.48
+}
+[watchdog] done status=ok rc=0 wall=1126s peak_rss=2.06GB min_avail=1.30GB paused=0s
+== ALL DONE 16:57:44

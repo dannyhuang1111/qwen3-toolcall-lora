@@ -1,0 +1,62 @@
+{
+  "n": 200,
+  "tool_selection_acc": 0.8889,
+  "argument_acc": 0.8417,
+  "schema_validity": 1.0,
+  "no_tool_precision": 0.8125,
+  "no_tool_recall": 0.8667,
+  "multistep_success": 0.25,
+  "task_success": 0.79,
+  "latency_median_s": 5.308,
+  "latency_p90_s": 6.32,
+  "harness_retries": 0,
+  "breakdown": {
+    "category=ambiguous": {
+      "n": 25,
+      "task_success": 0.68
+    },
+    "category=args": {
+      "n": 40,
+      "task_success": 0.925
+    },
+    "category=multistep": {
+      "n": 20,
+      "task_success": 0.25
+    },
+    "category=no_tool": {
+      "n": 30,
+      "task_success": 1.0
+    },
+    "category=recovery": {
+      "n": 25,
+      "task_success": 0.52
+    },
+    "category=single": {
+      "n": 60,
+      "task_success": 0.9333
+    },
+    "split=iid_template": {
+      "n": 62,
+      "task_success": 0.8226
+    },
+    "split=ood": {
+      "n": 138,
+      "task_success": 0.7754
+    }
+  },
+  "errors": {
+    "missed_tool_call": 12,
+    "stopped_after_1_steps": 10,
+    "called_tool_when_not_needed": 8,
+    "wrong_arguments": 7,
+    "step0_wrong_arguments": 5
+  },
+  "run": "base_fewshot",
+  "condition": "fewshot",
+  "adapter": null,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.03
+}

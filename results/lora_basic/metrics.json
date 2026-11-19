@@ -1,0 +1,60 @@
+{
+  "n": 200,
+  "tool_selection_acc": 0.9778,
+  "argument_acc": 0.9833,
+  "schema_validity": 1.0,
+  "no_tool_precision": 1.0,
+  "no_tool_recall": 0.9333,
+  "multistep_success": 0.6,
+  "task_success": 0.93,
+  "latency_median_s": 4.777,
+  "latency_p90_s": 5.407,
+  "harness_retries": 0,
+  "breakdown": {
+    "category=ambiguous": {
+      "n": 25,
+      "task_success": 0.84
+    },
+    "category=args": {
+      "n": 40,
+      "task_success": 1.0
+    },
+    "category=multistep": {
+      "n": 20,
+      "task_success": 0.6
+    },
+    "category=no_tool": {
+      "n": 30,
+      "task_success": 1.0
+    },
+    "category=recovery": {
+      "n": 25,
+      "task_success": 1.0
+    },
+    "category=single": {
+      "n": 60,
+      "task_success": 0.9667
+    },
+    "split=iid_template": {
+      "n": 62,
+      "task_success": 0.9677
+    },
+    "split=ood": {
+      "n": 138,
+      "task_success": 0.913
+    }
+  },
+  "errors": {
+    "step0_wrong_arguments": 8,
+    "called_tool_when_not_needed": 4,
+    "wrong_arguments": 2
+  },
+  "run": "lora_basic",
+  "condition": "basic",
+  "adapter": "adapters/r8_l4_300",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.48
+}

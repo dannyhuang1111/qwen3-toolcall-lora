@@ -1,0 +1,579 @@
+{
+  "n_full": 200,
+  "n_unique": 145,
+  "runs": {
+    "base_basic": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.8667,
+        "argument_acc": 0.7917,
+        "schema_validity": 0.9889,
+        "no_tool_precision": 0.7647,
+        "no_tool_recall": 0.8667,
+        "multistep_success": 0.3,
+        "task_success": 0.765,
+        "latency_median_s": 4.809,
+        "latency_p90_s": 5.69,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.68
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.9
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.3
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.36
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9167
+          },
+          "split=iid_template": {
+            "n": 62,
+            "task_success": 0.7903
+          },
+          "split=ood": {
+            "n": 138,
+            "task_success": 0.7536
+          }
+        },
+        "errors": {
+          "missed_tool_call": 16,
+          "stopped_after_1_steps": 9,
+          "called_tool_when_not_needed": 8,
+          "wrong_arguments": 7,
+          "step0_wrong_arguments": 5,
+          "schema_error": 2
+        }
+      },
+      "unique": {
+        "n": 145,
+        "tool_selection_acc": 0.8594,
+        "argument_acc": 0.7727,
+        "schema_validity": 0.9844,
+        "no_tool_precision": 0.5,
+        "no_tool_recall": 0.8889,
+        "multistep_success": 0.3529,
+        "task_success": 0.7379,
+        "latency_median_s": 4.836,
+        "latency_p90_s": 5.524,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 6,
+            "task_success": 0.6667
+          },
+          "category=args": {
+            "n": 36,
+            "task_success": 0.8889
+          },
+          "category=multistep": {
+            "n": 17,
+            "task_success": 0.3529
+          },
+          "category=no_tool": {
+            "n": 8,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 21,
+            "task_success": 0.2381
+          },
+          "category=single": {
+            "n": 57,
+            "task_success": 0.9123
+          },
+          "split=iid_template": {
+            "n": 58,
+            "task_success": 0.7759
+          },
+          "split=ood": {
+            "n": 87,
+            "task_success": 0.7126
+          }
+        },
+        "errors": {
+          "missed_tool_call": 16,
+          "wrong_arguments": 7,
+          "stopped_after_1_steps": 7,
+          "step0_wrong_arguments": 4,
+          "schema_error": 2,
+          "called_tool_when_not_needed": 2
+        }
+      }
+    },
+    "base_fewshot": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.8889,
+        "argument_acc": 0.8417,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.8125,
+        "no_tool_recall": 0.8667,
+        "multistep_success": 0.25,
+        "task_success": 0.79,
+        "latency_median_s": 5.308,
+        "latency_p90_s": 6.32,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.68
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.925
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.25
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.52
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9333
+          },
+          "split=iid_template": {
+            "n": 62,
+            "task_success": 0.8226
+          },
+          "split=ood": {
+            "n": 138,
+            "task_success": 0.7754
+          }
+        },
+        "errors": {
+          "missed_tool_call": 12,
+          "stopped_after_1_steps": 10,
+          "called_tool_when_not_needed": 8,
+          "wrong_arguments": 7,
+          "step0_wrong_arguments": 5
+        }
+      },
+      "unique": {
+        "n": 145,
+        "tool_selection_acc": 0.8906,
+        "argument_acc": 0.8273,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.5714,
+        "no_tool_recall": 0.8889,
+        "multistep_success": 0.2941,
+        "task_success": 0.7724,
+        "latency_median_s": 5.382,
+        "latency_p90_s": 6.229,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 6,
+            "task_success": 0.6667
+          },
+          "category=args": {
+            "n": 36,
+            "task_success": 0.9167
+          },
+          "category=multistep": {
+            "n": 17,
+            "task_success": 0.2941
+          },
+          "category=no_tool": {
+            "n": 8,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 21,
+            "task_success": 0.4286
+          },
+          "category=single": {
+            "n": 57,
+            "task_success": 0.9298
+          },
+          "split=iid_template": {
+            "n": 58,
+            "task_success": 0.8103
+          },
+          "split=ood": {
+            "n": 87,
+            "task_success": 0.7471
+          }
+        },
+        "errors": {
+          "missed_tool_call": 12,
+          "stopped_after_1_steps": 8,
+          "wrong_arguments": 7,
+          "step0_wrong_arguments": 4,
+          "called_tool_when_not_needed": 2
+        }
+      }
+    },
+    "base_harness": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.8556,
+        "argument_acc": 0.7917,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.7429,
+        "no_tool_recall": 0.8667,
+        "multistep_success": 0.3,
+        "task_success": 0.765,
+        "latency_median_s": 4.679,
+        "latency_p90_s": 5.679,
+        "harness_retries": 2,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.68
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.9
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.3
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.36
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9167
+          },
+          "split=iid_template": {
+            "n": 62,
+            "task_success": 0.7903
+          },
+          "split=ood": {
+            "n": 138,
+            "task_success": 0.7536
+          }
+        },
+        "errors": {
+          "missed_tool_call": 18,
+          "stopped_after_1_steps": 9,
+          "called_tool_when_not_needed": 8,
+          "wrong_arguments": 7,
+          "step0_wrong_arguments": 5
+        }
+      },
+      "unique": {
+        "n": 145,
+        "tool_selection_acc": 0.8438,
+        "argument_acc": 0.7727,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.4706,
+        "no_tool_recall": 0.8889,
+        "multistep_success": 0.3529,
+        "task_success": 0.7379,
+        "latency_median_s": 4.7,
+        "latency_p90_s": 5.618,
+        "harness_retries": 2,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 6,
+            "task_success": 0.6667
+          },
+          "category=args": {
+            "n": 36,
+            "task_success": 0.8889
+          },
+          "category=multistep": {
+            "n": 17,
+            "task_success": 0.3529
+          },
+          "category=no_tool": {
+            "n": 8,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 21,
+            "task_success": 0.2381
+          },
+          "category=single": {
+            "n": 57,
+            "task_success": 0.9123
+          },
+          "split=iid_template": {
+            "n": 58,
+            "task_success": 0.7759
+          },
+          "split=ood": {
+            "n": 87,
+            "task_success": 0.7126
+          }
+        },
+        "errors": {
+          "missed_tool_call": 18,
+          "wrong_arguments": 7,
+          "stopped_after_1_steps": 7,
+          "step0_wrong_arguments": 4,
+          "called_tool_when_not_needed": 2
+        }
+      }
+    },
+    "lora_basic": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.9778,
+        "argument_acc": 0.9833,
+        "schema_validity": 1.0,
+        "no_tool_precision": 1.0,
+        "no_tool_recall": 0.9333,
+        "multistep_success": 0.6,
+        "task_success": 0.93,
+        "latency_median_s": 4.777,
+        "latency_p90_s": 5.407,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.84
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.6
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9667
+          },
+          "split=iid_template": {
+            "n": 62,
+            "task_success": 0.9677
+          },
+          "split=ood": {
+            "n": 138,
+            "task_success": 0.913
+          }
+        },
+        "errors": {
+          "step0_wrong_arguments": 8,
+          "called_tool_when_not_needed": 4,
+          "wrong_arguments": 2
+        }
+      },
+      "unique": {
+        "n": 145,
+        "tool_selection_acc": 0.9922,
+        "argument_acc": 0.9818,
+        "schema_validity": 1.0,
+        "no_tool_precision": 1.0,
+        "no_tool_recall": 0.9444,
+        "multistep_success": 0.7059,
+        "task_success": 0.9448,
+        "latency_median_s": 4.841,
+        "latency_p90_s": 5.435,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 6,
+            "task_success": 0.8333
+          },
+          "category=args": {
+            "n": 36,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 17,
+            "task_success": 0.7059
+          },
+          "category=no_tool": {
+            "n": 8,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 21,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 57,
+            "task_success": 0.9649
+          },
+          "split=iid_template": {
+            "n": 58,
+            "task_success": 0.9655
+          },
+          "split=ood": {
+            "n": 87,
+            "task_success": 0.931
+          }
+        },
+        "errors": {
+          "step0_wrong_arguments": 5,
+          "wrong_arguments": 2,
+          "called_tool_when_not_needed": 1
+        }
+      }
+    },
+    "lora_harness": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.9778,
+        "argument_acc": 0.9833,
+        "schema_validity": 1.0,
+        "no_tool_precision": 1.0,
+        "no_tool_recall": 0.9333,
+        "multistep_success": 0.6,
+        "task_success": 0.93,
+        "latency_median_s": 4.834,
+        "latency_p90_s": 5.348,
+        "harness_retries": 2,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.84
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.6
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9667
+          },
+          "split=iid_template": {
+            "n": 62,
+            "task_success": 0.9677
+          },
+          "split=ood": {
+            "n": 138,
+            "task_success": 0.913
+          }
+        },
+        "errors": {
+          "step0_wrong_arguments": 8,
+          "called_tool_when_not_needed": 4,
+          "wrong_arguments": 2
+        }
+      },
+      "unique": {
+        "n": 145,
+        "tool_selection_acc": 0.9922,
+        "argument_acc": 0.9818,
+        "schema_validity": 1.0,
+        "no_tool_precision": 1.0,
+        "no_tool_recall": 0.9444,
+        "multistep_success": 0.7059,
+        "task_success": 0.9448,
+        "latency_median_s": 4.877,
+        "latency_p90_s": 5.348,
+        "harness_retries": 2,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 6,
+            "task_success": 0.8333
+          },
+          "category=args": {
+            "n": 36,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 17,
+            "task_success": 0.7059
+          },
+          "category=no_tool": {
+            "n": 8,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 21,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 57,
+            "task_success": 0.9649
+          },
+          "split=iid_template": {
+            "n": 58,
+            "task_success": 0.9655
+          },
+          "split=ood": {
+            "n": 87,
+            "task_success": 0.931
+          }
+        },
+        "errors": {
+          "step0_wrong_arguments": 5,
+          "wrong_arguments": 2,
+          "called_tool_when_not_needed": 1
+        }
+      }
+    }
+  },
+  "paired": {
+    "base_harness->lora_harness": {
+      "b_only": 30,
+      "a_only": 0,
+      "p": 1.862645149230957e-09,
+      "ci95": [
+        0.14482758620689656,
+        0.27586206896551724
+      ]
+    },
+    "base_basic->lora_basic": {
+      "b_only": 30,
+      "a_only": 0,
+      "p": 1.862645149230957e-09,
+      "ci95": [
+        0.14482758620689656,
+        0.27586206896551724
+      ]
+    },
+    "base_fewshot->lora_basic": {
+      "b_only": 25,
+      "a_only": 0,
+      "p": 5.960464477539063e-08,
+      "ci95": [
+        0.1103448275862069,
+        0.23448275862068965
+      ]
+    }
+  }
+}
