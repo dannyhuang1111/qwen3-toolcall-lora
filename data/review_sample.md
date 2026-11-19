@@ -4,543 +4,531 @@ Mark each row OK / FIX in the last column of review_log.csv.
 
 ## 000 · single
 
-- **user**: 幫我找深圳的數據分析實習職缺
-- **assistant → search_jobs** `{"query": "數據分析實習", "location": "深圳", "job_type": "internship"}`
+- **user**: Query the database: North America region sales, Q4 of 2026.
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q4", "year": 2026}}`
 
 ## 001 · single
 
-- **user**: What is 471 times 323?
-- **assistant → calculate** `{"expression": "471 * 323"}`
+- **user**: From our sales table, show EMEA Q3 2025.
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q3", "year": 2025}}`
 
 ## 002 · args
 
-- **user**: What is 356 times 453?
-- **assistant → calculate** `{"expression": "356 * 453"}`
+- **user**: Search latest Nvidia earnings and return 6 results.
+- **assistant → search_web** `{"query": "latest Nvidia earnings", "num_results": 6}`
 
-## 003 · recovery
+## 003 · args
 
-- **user**: 幫我找柏林的數據分析實習職缺
-- **assistant → search_jobs** `{"query": "數據分析實習", "location": "柏林", "job_type": "internship"}`
-- **tool**: {"error": "rate_limited", "message": "Too many requests, please retry."}
-- **assistant → search_jobs** `{"query": "數據分析實習", "location": "柏林", "job_type": "internship"}`
+- **user**: I only want internship work: AI intern, based in Tokyo.
+- **assistant → search_jobs** `{"query": "AI intern", "location": "Tokyo", "job_type": "internship"}`
 
-## 004 · recovery
+## 004 · single
 
-- **user**: Are there any machine learning engineer openings in Tokyo?
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "Tokyo"}`
-- **tool**: {"error": "rate_limited", "message": "Too many requests, please retry."}
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "Tokyo"}`
+- **user**: What is 258 times 43?
+- **assistant → calculate** `{"expression": "258 * 43"}`
 
 ## 005 · args
 
-- **user**: Split a 380 dollar bill among 7 people.
-- **assistant → calculate** `{"expression": "380 / 7"}`
+- **user**: I only want contract work: machine learning engineer, based in Berlin.
+- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "Berlin", "job_type": "contract"}`
 
-## 006 · recovery
+## 006 · single
 
-- **user**: Are there any software engineer intern openings in Toronto?
-- **assistant → search_jobs** `{"query": "software engineer intern", "location": "Toronto", "job_type": "internship"}`
-- **tool**: {"error": "rate_limited", "message": "Too many requests, please retry."}
-- **assistant → search_jobs** `{"query": "software engineer intern", "location": "Toronto", "job_type": "internship"}`
+- **user**: 計算 51 加 38 再乘以 3
+- **assistant → calculate** `{"expression": "(51 + 38) * 3"}`
 
 ## 007 · args
 
-- **user**: Look for part-time AI intern roles in Taipei.
-- **assistant → search_jobs** `{"query": "AI intern", "location": "Taipei", "job_type": "part_time"}`
+- **user**: Give me the top 7 search results for latest Nvidia earnings.
+- **assistant → search_web** `{"query": "latest Nvidia earnings", "num_results": 7}`
 
-## 008 · recovery
+## 008 · no_tool
 
-- **user**: What is 267 × 484?
-- **assistant → calculate** `{"expression": "267 × 484"}`
-- **tool**: {"error": "invalid_expression", "message": "unsupported symbol '\u00d7'"}
-- **assistant → calculate** `{"expression": "267 * 484"}`
+- **user**: Write one sentence describing street food.
+- **assistant**: Street food has a way of slowing everything down.
 
-## 009 · single
+## 009 · no_tool
 
-- **user**: Are there any UX designer openings in New York?
-- **assistant → search_jobs** `{"query": "UX designer", "location": "New York"}`
+- **user**: Explain supply and demand in one sentence.
+- **assistant**: Supply and demand: the idea that prices settle where the quantity offered meets the quantity wanted.
 
 ## 010 · args
-
-- **user**: Query orders where status is shipped, limit 10.
-- **assistant → query_database** `{"table": "orders", "filters": {"status": "shipped"}, "limit": 10}`
-
-## 011 · args
-
-- **user**: 幫我搜尋多倫多的兼職軟體工程實習
-- **assistant → search_jobs** `{"query": "軟體工程實習", "location": "多倫多", "job_type": "part_time"}`
-
-## 012 · args
-
-- **user**: Query employees: department Engineering, location Shenzhen.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Engineering", "location": "Shenzhen"}}`
-
-## 013 · multistep
-
-- **user**: Search product manager jobs in Taipei, then calculate how many I can apply to if I do 40% of them.
-- **assistant → search_jobs** `{"query": "product manager", "location": "Taipei"}`
-- **tool**: {"total_results": 12, "results": ["product manager #1", "product manager #2", "product manager #3"]}
-- **assistant → calculate** `{"expression": "12 * 0.4"}`
-- **tool**: {"result": 4.8}
-- **assistant**: I found 12 product manager listings in Taipei. 40% of them is 4.8.
-
-## 014 · single
-
-- **user**: Get the first 20 orders with status pending.
-- **assistant → query_database** `{"table": "orders", "filters": {"status": "pending"}, "limit": 20}`
-
-## 015 · single
-
-- **user**: What does projects/alpha/README.md say?
-- **assistant → read_file** `{"path": "projects/alpha/README.md"}`
-
-## 016 · single
-
-- **user**: Split a 40 dollar bill among 8 people.
-- **assistant → calculate** `{"expression": "40 / 8"}`
-
-## 017 · single
-
-- **user**: Find machine learning engineer jobs in London.
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "London"}`
-
-## 018 · single
-
-- **user**: 幫我找倫敦的軟體工程實習職缺
-- **assistant → search_jobs** `{"query": "軟體工程實習", "location": "倫敦", "job_type": "internship"}`
-
-## 019 · single
-
-- **user**: Search for backend developer positions located in Taipei.
-- **assistant → search_jobs** `{"query": "backend developer", "location": "Taipei"}`
-
-## 020 · args
-
-- **user**: 幫我搜尋東京的約聘AI 實習
-- **assistant → search_jobs** `{"query": "AI 實習", "location": "東京", "job_type": "contract"}`
-
-## 021 · args
-
-- **user**: Give me the top 3 search results for OpenAI latest model announcement.
-- **assistant → search_web** `{"query": "OpenAI latest model announcement", "num_results": 3}`
-
-## 022 · args
-
-- **user**: Which monitors are in stock? Check the product database.
-- **assistant → query_database** `{"table": "products", "filters": {"category": "monitors", "in_stock": true}}`
-
-## 023 · single
-
-- **user**: A $118 item has 12% tax. What's the total?
-- **assistant → calculate** `{"expression": "118 * (1 + 12 / 100)"}`
-
-## 024 · args
 
 - **user**: What is 251 times 430?
 - **assistant → calculate** `{"expression": "251 * 430"}`
 
-## 025 · single
+## 011 · args
 
-- **user**: 計算 140 加 169 再乘以 3
-- **assistant → calculate** `{"expression": "(140 + 169) * 3"}`
+- **user**: Search recent news about TSMC and return 7 results.
+- **assistant → search_web** `{"query": "recent news about TSMC", "num_results": 7}`
 
-## 026 · args
+## 012 · no_tool
 
-- **user**: A $137 item has 5% tax. What's the total?
-- **assistant → calculate** `{"expression": "137 * (1 + 5 / 100)"}`
+- **user**: Write a haiku about a quiet morning.
+- **assistant**: Here's a haiku about a quiet morning:
+A quiet morning in the light,
+a quiet moment passes,
+the day breathes again.
 
-## 027 · single
+## 013 · ambiguous
 
-- **user**: Query orders where status is shipped, limit 10.
-- **assistant → query_database** `{"table": "orders", "filters": {"status": "shipped"}, "limit": 10}`
+- **user**: Any software engineer intern positions?
+- **assistant**: Sure. Which city or country should I search for software engineer intern roles in?
 
-## 028 · single
+## 014 · args
 
-- **user**: Which laptops are in stock? Check the product database.
-- **assistant → query_database** `{"table": "products", "filters": {"category": "laptops", "in_stock": true}}`
+- **user**: A $250 item has 12% tax. What's the total?
+- **assistant → calculate** `{"expression": "250 * (1 + 12 / 100)"}`
 
-## 029 · single
+## 015 · args
 
-- **user**: Are there any machine learning engineer openings in Berlin?
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "Berlin"}`
+- **user**: What is 356 times 453?
+- **assistant → calculate** `{"expression": "356 * 453"}`
 
-## 030 · recovery
+## 016 · single
 
-- **user**: What is 29 × 287?
-- **assistant → calculate** `{"expression": "29 × 287"}`
-- **tool**: {"error": "invalid_expression", "message": "unsupported symbol '\u00d7'"}
-- **assistant → calculate** `{"expression": "29 * 287"}`
+- **user**: Find software engineer intern jobs in Sydney.
+- **assistant → search_jobs** `{"query": "software engineer intern", "location": "Sydney", "job_type": "internship"}`
 
-## 031 · ambiguous
+## 017 · single
 
-- **user**: What's 20% of it?
-- **assistant**: What's the amount you want me to use?
+- **user**: What does ~/Documents/todo.txt say?
+- **assistant → read_file** `{"path": "~/Documents/todo.txt"}`
+
+## 018 · args
+
+- **user**: 計算 218 加 239 再乘以 3
+- **assistant → calculate** `{"expression": "(218 + 239) * 3"}`
+
+## 019 · ambiguous
+
+- **user**: Find product manager jobs.
+- **assistant**: Sure. Which city or country should I search for product manager roles in?
+
+## 020 · no_tool
+
+- **user**: Suggest a title for a blog post about city lights.
+- **assistant**: "Notes on city lights"
+
+## 021 · no_tool
+
+- **user**: Write a haiku about rain.
+- **assistant**: Here's a haiku about rain:
+Rain in the light,
+a quiet moment passes,
+the day breathes again.
+
+## 022 · multistep
+
+- **user**: Find UX designer listings in Tokyo and work out what 40% of the total is.
+- **assistant → search_jobs** `{"query": "UX designer", "location": "Tokyo"}`
+- **tool**: {"total_results": 10, "results": ["UX designer #1", "UX designer #2", "UX designer #3"]}
+- **assistant → calculate** `{"expression": "10 * 0.4"}`
+
+## 023 · single
+
+- **user**: A $359 item has 15% tax. What's the total?
+- **assistant → calculate** `{"expression": "359 * (1 + 15 / 100)"}`
+
+## 024 · no_tool
+
+- **user**: Write one sentence describing friendship.
+- **assistant**: Friendship has a way of slowing everything down.
+
+## 025 · no_tool
+
+- **user**: Can you briefly explain a neural network?
+- **assistant**: A neural network: a model made of layers of weighted connections that learns patterns from data.
+
+## 026 · multistep
+
+- **user**: Open logs/server_error.log, total the numbers listed there, then add 8% tax.
+- **assistant → read_file** `{"path": "logs/server_error.log"}`
+- **tool**: {"content": "amounts: 255, 376, 435"}
+- **assistant → calculate** `{"expression": "(255 + 376 + 435) * 1.08"}`
+- **tool**: {"result": 1151.28}
+- **assistant**: The three amounts total 1066, and with 8% tax it comes to 1151.28.
+
+## 027 · no_tool
+
+- **user**: What is Docker?
+- **assistant**: Docker: a tool that packages an application with its dependencies into a portable container.
+
+## 028 · no_tool
+
+- **user**: Can you briefly explain an embedding?
+- **assistant**: An embedding: a vector of numbers that represents an item so similar items end up close together.
+
+## 029 · args
+
+- **user**: I only want part-time work: UX designer, based in New York.
+- **assistant → search_jobs** `{"query": "UX designer", "location": "New York", "job_type": "part_time"}`
+
+## 030 · args
+
+- **user**: What is 303 times 124?
+- **assistant → calculate** `{"expression": "303 * 124"}`
+
+## 031 · single
+
+- **user**: What's the Tesla stock price today?
+- **assistant → search_web** `{"query": "Tesla stock price today"}`
 
 ## 032 · ambiguous
 
-- **user**: What's hiring in Sydney?
-- **assistant**: Happy to. What kind of role are you looking for in Sydney?
+- **user**: Look for UX designer openings.
+- **assistant**: Sure. Which city or country should I search for UX designer roles in?
 
 ## 033 · single
 
-- **user**: Search the web for recent news about TSMC.
-- **assistant → search_web** `{"query": "recent news about TSMC"}`
+- **user**: What's the OpenAI latest model announcement?
+- **assistant → search_web** `{"query": "OpenAI latest model announcement"}`
 
 ## 034 · ambiguous
 
-- **user**: Open my notes.
-- **assistant**: Which notes file do you mean? Please share the file path.
+- **user**: 幫我找倫敦的工作
+- **assistant**: 好的，請問你想找倫敦的什麼職位？
 
-## 035 · ambiguous
+## 035 · single
 
-- **user**: Any product manager positions?
-- **assistant**: Sure. Which city or country should I search for product manager roles in?
+- **user**: 計算 436 加 187 再乘以 3
+- **assistant → calculate** `{"expression": "(436 + 187) * 3"}`
 
-## 036 · args
+## 036 · single
 
-- **user**: Give me the top 7 search results for newest Python release.
-- **assistant → search_web** `{"query": "newest Python release", "num_results": 7}`
+- **user**: 幫我找紐約的數據分析實習職缺
+- **assistant → search_jobs** `{"query": "數據分析實習", "location": "紐約", "job_type": "internship"}`
 
-## 037 · args
+## 037 · no_tool
 
-- **user**: What is 182 times 217?
-- **assistant → calculate** `{"expression": "182 * 217"}`
+- **user**: Explain Docker in one sentence.
+- **assistant**: Docker: a tool that packages an application with its dependencies into a portable container.
 
-## 038 · single
+## 038 · no_tool
 
-- **user**: From our sales table, show APAC Q4 2026.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q4", "year": 2026}}`
+- **user**: Thanks, that's all for now!
+- **assistant**: You're welcome! Let me know if you need anything else.
 
 ## 039 · args
 
-- **user**: Give me the top 2 search results for best reviewed ramen in Tokyo 2026.
-- **assistant → search_web** `{"query": "best reviewed ramen in Tokyo 2026", "num_results": 2}`
+- **user**: Search latest Nvidia earnings and return 8 results.
+- **assistant → search_web** `{"query": "latest Nvidia earnings", "num_results": 8}`
 
-## 040 · single
+## 040 · no_tool
 
-- **user**: Look up in-stock monitors in our inventory database.
-- **assistant → query_database** `{"table": "products", "filters": {"category": "monitors", "in_stock": true}}`
+- **user**: Explain a neural network in one sentence.
+- **assistant**: A neural network: a model made of layers of weighted connections that learns patterns from data.
 
-## 041 · recovery
+## 041 · args
 
-- **user**: Read drafts/cover_letter.txt.
-- **assistant → read_file** `{"path": "drafts/cover_letter.txt"}`
-- **tool**: {"error": "file_not_found", "path": "drafts/cover_letter.txt"}
-- **assistant**: I couldn't find drafts/cover_letter.txt. Could you check the path or tell me where the file is saved?
+- **user**: 計算 441 加 380 再乘以 3
+- **assistant → calculate** `{"expression": "(441 + 380) * 3"}`
 
 ## 042 · single
 
-- **user**: What's the current USD to SGD exchange rate?
-- **assistant → search_web** `{"query": "current USD to SGD exchange rate"}`
+- **user**: Can you look up the today's weather in Taipei?
+- **assistant → search_web** `{"query": "today's weather in Taipei"}`
 
-## 043 · multistep
+## 043 · no_tool
 
-- **user**: Compare APAC sales between Q1 and Q2 2025 and tell me the growth rate.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q1", "year": 2025}}`
-- **tool**: {"rows": [{"region": "APAC", "quarter": "Q1", "year": 2025, "revenue": 428000}]}
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q2", "year": 2025}}`
-- **tool**: {"rows": [{"region": "APAC", "quarter": "Q2", "year": 2025, "revenue": 94000}]}
-- **assistant → calculate** `{"expression": "(94000 - 428000) / 428000 * 100"}`
+- **user**: Can you briefly explain SQL JOIN?
+- **assistant**: SQL JOIN: combining rows from two tables based on a related column.
 
 ## 044 · args
 
-- **user**: List employees in Engineering based in London.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Engineering", "location": "London"}}`
+- **user**: What is the square root of 210681?
+- **assistant → calculate** `{"expression": "sqrt(210681)"}`
 
 ## 045 · args
-
-- **user**: Split a 278 dollar bill among 9 people.
-- **assistant → calculate** `{"expression": "278 / 9"}`
-
-## 046 · args
-
-- **user**: I only want full-time work: data analyst intern, based in London.
-- **assistant → search_jobs** `{"query": "data analyst intern", "location": "London", "job_type": "full_time"}`
-
-## 047 · args
-
-- **user**: Which laptops are in stock? Check the product database.
-- **assistant → query_database** `{"table": "products", "filters": {"category": "laptops", "in_stock": true}}`
-
-## 048 · recovery
-
-- **user**: What is 446 × 362?
-- **assistant → calculate** `{"expression": "446 × 362"}`
-- **tool**: {"error": "invalid_expression", "message": "unsupported symbol '\u00d7'"}
-- **assistant → calculate** `{"expression": "446 * 362"}`
-
-## 049 · single
-
-- **user**: Find data analyst intern jobs in Shenzhen.
-- **assistant → search_jobs** `{"query": "data analyst intern", "location": "Shenzhen", "job_type": "internship"}`
-
-## 050 · recovery
-
-- **user**: Search for machine learning engineer positions located in Berlin.
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "Berlin"}`
-- **tool**: {"error": "rate_limited", "message": "Too many requests, please retry."}
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "Berlin"}`
-
-## 051 · args
-
-- **user**: Give me the top 8 search results for OpenAI latest model announcement.
-- **assistant → search_web** `{"query": "OpenAI latest model announcement", "num_results": 8}`
-
-## 052 · args
-
-- **user**: What's 20% of 227?
-- **assistant → calculate** `{"expression": "227 * 20 / 100"}`
-
-## 053 · single
-
-- **user**: A $304 item has 15% tax. What's the total?
-- **assistant → calculate** `{"expression": "304 * (1 + 15 / 100)"}`
-
-## 054 · multistep
-
-- **user**: Compare EMEA sales between Q1 and Q2 2026 and tell me the growth rate.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q1", "year": 2026}}`
-- **tool**: {"rows": [{"region": "EMEA", "quarter": "Q1", "year": 2026, "revenue": 16000}]}
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q2", "year": 2026}}`
-- **tool**: {"rows": [{"region": "EMEA", "quarter": "Q2", "year": 2026, "revenue": 174000}]}
-- **assistant → calculate** `{"expression": "(174000 - 16000) / 16000 * 100"}`
-- **tool**: {"result": 987.5}
-- **assistant**: EMEA revenue went from 16000 in Q1 to 174000 in Q2 2026, a growth rate of 987.5%.
-
-## 055 · single
-
-- **user**: List employees in Engineering based in Shenzhen.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Engineering", "location": "Shenzhen"}}`
-
-## 056 · args
-
-- **user**: I only want part-time work: product manager, based in Shenzhen.
-- **assistant → search_jobs** `{"query": "product manager", "location": "Shenzhen", "job_type": "part_time"}`
-
-## 057 · multistep
-
-- **user**: Compare North America sales between Q1 and Q2 2026 and tell me the growth rate.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q1", "year": 2026}}`
-- **tool**: {"rows": [{"region": "North America", "quarter": "Q1", "year": 2026, "revenue": 42000}]}
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q2", "year": 2026}}`
-
-## 058 · single
-
-- **user**: List employees in Finance based in Sydney.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Finance", "location": "Sydney"}}`
-
-## 059 · recovery
-
-- **user**: What is 26 × 193?
-- **assistant → calculate** `{"expression": "26 × 193"}`
-- **tool**: {"error": "invalid_expression", "message": "unsupported symbol '\u00d7'"}
-- **assistant → calculate** `{"expression": "26 * 193"}`
-
-## 060 · single
-
-- **user**: 上網查一下 OpenAI latest model announcement
-- **assistant → search_web** `{"query": "OpenAI latest model announcement"}`
-
-## 061 · ambiguous
-
-- **user**: Query the database.
-- **assistant**: Which table do you need (sales, employees, products or orders), and with what filters?
-
-## 062 · no_tool
-
-- **user**: Explain an API in one sentence.
-- **assistant**: An API is a defined interface that lets one program request data or actions from another.
-
-## 063 · single
-
-- **user**: Search for data scientist positions located in Singapore.
-- **assistant → search_jobs** `{"query": "data scientist", "location": "Singapore"}`
-
-## 064 · args
 
 - **user**: 幫我搜尋多倫多的約聘產品經理
 - **assistant → search_jobs** `{"query": "產品經理", "location": "多倫多", "job_type": "contract"}`
 
+## 046 · single
+
+- **user**: What's the newest Python release?
+- **assistant → search_web** `{"query": "newest Python release"}`
+
+## 047 · recovery
+
+- **user**: Get sales for the North America region in Q2.
+- **assistant → query_database** `{"table": "sales", "filters": {"area": "North America", "quarter": "Q2"}}`
+- **tool**: {"error": "unknown_column", "message": "column 'area' does not exist in sales; columns: region, quarter, year, product"}
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q2"}}`
+
+## 048 · args
+
+- **user**: 幫我搜尋倫敦的實習後端工程師
+- **assistant → search_jobs** `{"query": "後端工程師", "location": "倫敦", "job_type": "internship"}`
+
+## 049 · single
+
+- **user**: What is the square root of 28224?
+- **assistant → calculate** `{"expression": "sqrt(28224)"}`
+
+## 050 · args
+
+- **user**: Give me the top 5 search results for who won the 2026 Australian Open.
+- **assistant → search_web** `{"query": "who won the 2026 Australian Open", "num_results": 5}`
+
+## 051 · multistep
+
+- **user**: Find product manager listings in New York and work out what 40% of the total is.
+- **assistant → search_jobs** `{"query": "product manager", "location": "New York"}`
+- **tool**: {"total_results": 25, "results": ["product manager #1", "product manager #2", "product manager #3"]}
+- **assistant → calculate** `{"expression": "25 * 0.4"}`
+
+## 052 · no_tool
+
+- **user**: Write one sentence describing the ocean.
+- **assistant**: The ocean has a way of slowing everything down.
+
+## 053 · no_tool
+
+- **user**: Can you briefly explain a p-value?
+- **assistant**: A p-value: the probability of seeing data at least this extreme if the null hypothesis were true.
+
+## 054 · single
+
+- **user**: Open docs/onboarding.md and show me what's inside.
+- **assistant → read_file** `{"path": "docs/onboarding.md"}`
+
+## 055 · recovery
+
+- **user**: 幫我找多倫多的後端工程師職缺
+- **assistant → search_jobs** `{"query": "後端工程師", "location": "多倫多"}`
+- **tool**: {"error": "rate_limited", "message": "Too many requests, please retry."}
+- **assistant → search_jobs** `{"query": "後端工程師", "location": "多倫多"}`
+
+## 056 · args
+
+- **user**: A $442 item has 25% tax. What's the total?
+- **assistant → calculate** `{"expression": "442 * (1 + 25 / 100)"}`
+
+## 057 · ambiguous
+
+- **user**: Search jobs in Toronto.
+- **assistant**: Happy to. What kind of role are you looking for in Toronto?
+
+## 058 · args
+
+- **user**: Give me the top 6 search results for best reviewed ramen in Tokyo 2026.
+- **assistant → search_web** `{"query": "best reviewed ramen in Tokyo 2026", "num_results": 6}`
+
+## 059 · no_tool
+
+- **user**: Can you briefly explain a database index?
+- **assistant**: A database index: a structure that lets the database find rows without scanning the whole table.
+
+## 060 · single
+
+- **user**: Pull sales for North America in Q2 2025 from the database.
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q2", "year": 2025}}`
+
+## 061 · args
+
+- **user**: Give me the top 3 search results for latest Nvidia earnings.
+- **assistant → search_web** `{"query": "latest Nvidia earnings", "num_results": 3}`
+
+## 062 · no_tool
+
+- **user**: What is a Python decorator?
+- **assistant**: A Python decorator: a function that wraps another function to add behaviour without changing its code.
+
+## 063 · single
+
+- **user**: What is the square root of 131769?
+- **assistant → calculate** `{"expression": "sqrt(131769)"}`
+
+## 064 · single
+
+- **user**: Search the web for OpenAI latest model announcement.
+- **assistant → search_web** `{"query": "OpenAI latest model announcement"}`
+
 ## 065 · recovery
 
-- **user**: What is 470 × 404?
-- **assistant → calculate** `{"expression": "470 × 404"}`
+- **user**: What is 166 × 175?
+- **assistant → calculate** `{"expression": "166 × 175"}`
 - **tool**: {"error": "invalid_expression", "message": "unsupported symbol '\u00d7'"}
-- **assistant → calculate** `{"expression": "470 * 404"}`
+- **assistant → calculate** `{"expression": "166 * 175"}`
 
-## 066 · single
+## 066 · args
 
-- **user**: What's the best reviewed ramen in Tokyo 2026?
-- **assistant → search_web** `{"query": "best reviewed ramen in Tokyo 2026"}`
+- **user**: Search Singapore MRT new line opening date and return 7 results.
+- **assistant → search_web** `{"query": "Singapore MRT new line opening date", "num_results": 7}`
 
 ## 067 · args
 
-- **user**: What is 192 times 387?
-- **assistant → calculate** `{"expression": "192 * 387"}`
+- **user**: Search latest Nvidia earnings and return 4 results.
+- **assistant → search_web** `{"query": "latest Nvidia earnings", "num_results": 4}`
 
-## 068 · recovery
+## 068 · ambiguous
 
-- **user**: Get sales for the North America region in Q3.
-- **assistant → query_database** `{"table": "sales", "filters": {"area": "North America", "quarter": "Q3"}}`
-- **tool**: {"error": "unknown_column", "message": "column 'area' does not exist in sales; columns: region, quarter, year, product"}
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q3"}}`
+- **user**: What's hiring in Sydney?
+- **assistant**: Happy to. What kind of role are you looking for in Sydney?
 
 ## 069 · args
 
-- **user**: 幫我搜尋新加坡的全職數據分析實習
-- **assistant → search_jobs** `{"query": "數據分析實習", "location": "新加坡", "job_type": "full_time"}`
+- **user**: Query orders where status is pending, limit 10.
+- **assistant → query_database** `{"table": "orders", "filters": {"status": "pending"}, "limit": 10}`
 
-## 070 · multistep
+## 070 · single
 
-- **user**: Compare APAC sales between Q1 and Q2 2026 and tell me the growth rate.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q1", "year": 2026}}`
-- **tool**: {"rows": [{"region": "APAC", "quarter": "Q1", "year": 2026, "revenue": 443000}]}
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q2", "year": 2026}}`
+- **user**: List employees in Finance based in Tokyo.
+- **assistant → query_database** `{"table": "employees", "filters": {"department": "Finance", "location": "Tokyo"}}`
 
 ## 071 · args
 
-- **user**: Search current USD to SGD exchange rate and return 5 results.
-- **assistant → search_web** `{"query": "current USD to SGD exchange rate", "num_results": 5}`
+- **user**: What is the square root of 125316?
+- **assistant → calculate** `{"expression": "sqrt(125316)"}`
 
 ## 072 · no_tool
 
-- **user**: What is Git branching?
-- **assistant**: Git branching is keeping separate lines of development that can later be merged.
+- **user**: Suggest a title for a blog post about a rainy weekend.
+- **assistant**: "Notes on a rainy weekend"
 
 ## 073 · args
 
-- **user**: List employees in Engineering based in Tokyo.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Engineering", "location": "Tokyo"}}`
+- **user**: List employees in Finance based in Shenzhen.
+- **assistant → query_database** `{"table": "employees", "filters": {"department": "Finance", "location": "Shenzhen"}}`
 
-## 074 · single
+## 074 · recovery
 
-- **user**: 上網查一下 newest Python release
-- **assistant → search_web** `{"query": "newest Python release"}`
+- **user**: Get sales for the APAC region in Q4.
+- **assistant → query_database** `{"table": "sales", "filters": {"area": "APAC", "quarter": "Q4"}}`
+- **tool**: {"error": "unknown_column", "message": "column 'area' does not exist in sales; columns: region, quarter, year, product"}
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q4"}}`
 
-## 075 · args
+## 075 · no_tool
 
-- **user**: 幫我搜尋紐約的全職資料科學家
-- **assistant → search_jobs** `{"query": "資料科學家", "location": "紐約", "job_type": "full_time"}`
+- **user**: Write one sentence describing a lost cat.
+- **assistant**: A lost cat has a way of slowing everything down.
 
-## 076 · single
+## 076 · args
 
-- **user**: Open ~/Documents/todo.txt and show me what's inside.
-- **assistant → read_file** `{"path": "~/Documents/todo.txt"}`
+- **user**: 幫我搜尋台北的實習後端工程師
+- **assistant → search_jobs** `{"query": "後端工程師", "location": "台北", "job_type": "internship"}`
 
-## 077 · single
+## 077 · args
 
-- **user**: Find machine learning engineer jobs in New York.
-- **assistant → search_jobs** `{"query": "machine learning engineer", "location": "New York"}`
+- **user**: 幫我搜尋紐約的實習產品經理
+- **assistant → search_jobs** `{"query": "產品經理", "location": "紐約", "job_type": "internship"}`
 
-## 078 · single
+## 078 · ambiguous
 
-- **user**: Are there any data analyst intern openings in Tokyo?
-- **assistant → search_jobs** `{"query": "data analyst intern", "location": "Tokyo", "job_type": "internship"}`
+- **user**: Any machine learning engineer positions?
+- **assistant**: Sure. Which city or country should I search for machine learning engineer roles in?
 
 ## 079 · args
 
-- **user**: Search today's weather in Taipei and return 8 results.
-- **assistant → search_web** `{"query": "today's weather in Taipei", "num_results": 8}`
+- **user**: 計算 366 加 226 再乘以 3
+- **assistant → calculate** `{"expression": "(366 + 226) * 3"}`
 
 ## 080 · args
 
-- **user**: A $422 item has 20% tax. What's the total?
-- **assistant → calculate** `{"expression": "422 * (1 + 20 / 100)"}`
+- **user**: Give me the top 3 search results for best reviewed ramen in Tokyo 2026.
+- **assistant → search_web** `{"query": "best reviewed ramen in Tokyo 2026", "num_results": 3}`
 
 ## 081 · args
 
-- **user**: Query employees: department Marketing, location Taipei.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Marketing", "location": "Taipei"}}`
+- **user**: Search best reviewed ramen in Tokyo 2026 and return 6 results.
+- **assistant → search_web** `{"query": "best reviewed ramen in Tokyo 2026", "num_results": 6}`
 
-## 082 · args
+## 082 · ambiguous
 
-- **user**: Which accessories are in stock? Check the product database.
-- **assistant → query_database** `{"table": "products", "filters": {"category": "accessories", "in_stock": true}}`
+- **user**: Search jobs in Taipei.
+- **assistant**: Happy to. What kind of role are you looking for in Taipei?
 
-## 083 · single
+## 083 · no_tool
 
-- **user**: What is the square root of 110224?
-- **assistant → calculate** `{"expression": "sqrt(110224)"}`
+- **user**: Can you briefly explain an API?
+- **assistant**: An API: a defined interface that lets one program request data or actions from another.
 
 ## 084 · single
 
-- **user**: Open reports/q3_summary.md and show me what's inside.
-- **assistant → read_file** `{"path": "reports/q3_summary.md"}`
+- **user**: Pull sales for APAC in Q1 2026 from the database.
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "APAC", "quarter": "Q1", "year": 2026}}`
 
 ## 085 · args
 
-- **user**: Who works in the Marketing department at our London office? Check the employee records.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Marketing", "location": "London"}}`
+- **user**: What is 80 times 280?
+- **assistant → calculate** `{"expression": "80 * 280"}`
 
 ## 086 · single
 
-- **user**: Search the web for best reviewed ramen in Tokyo 2026.
-- **assistant → search_web** `{"query": "best reviewed ramen in Tokyo 2026"}`
+- **user**: Open research/survey_results.csv and show me what's inside.
+- **assistant → read_file** `{"path": "research/survey_results.csv"}`
 
-## 087 · single
+## 087 · args
 
-- **user**: Query orders where status is pending, limit 20.
-- **assistant → query_database** `{"table": "orders", "filters": {"status": "pending"}, "limit": 20}`
+- **user**: A $138 item has 15% tax. What's the total?
+- **assistant → calculate** `{"expression": "138 * (1 + 15 / 100)"}`
 
 ## 088 · single
 
-- **user**: Get the first 5 orders with status shipped.
-- **assistant → query_database** `{"table": "orders", "filters": {"status": "shipped"}, "limit": 5}`
+- **user**: What does research/survey_results.csv say?
+- **assistant → read_file** `{"path": "research/survey_results.csv"}`
 
-## 089 · ambiguous
+## 089 · single
 
-- **user**: Read my resume.
-- **assistant**: Which file is my resume? Please give me its path.
+- **user**: What is the square root of 56644?
+- **assistant → calculate** `{"expression": "sqrt(56644)"}`
 
-## 090 · ambiguous
+## 090 · args
 
-- **user**: Find software engineer intern jobs.
-- **assistant**: Sure. Which city or country should I search for software engineer intern roles in?
+- **user**: List employees in Marketing based in New York.
+- **assistant → query_database** `{"table": "employees", "filters": {"department": "Marketing", "location": "New York"}}`
 
-## 091 · recovery
+## 091 · no_tool
 
-- **user**: Find software engineer intern jobs in Berlin.
-- **assistant → search_jobs** `{"query": "software engineer intern", "location": "Berlin", "job_type": "internship"}`
-- **tool**: {"error": "rate_limited", "message": "Too many requests, please retry."}
-- **assistant → search_jobs** `{"query": "software engineer intern", "location": "Berlin", "job_type": "internship"}`
+- **user**: Can you briefly explain Docker?
+- **assistant**: Docker: a tool that packages an application with its dependencies into a portable container.
 
-## 092 · single
+## 092 · no_tool
 
-- **user**: Pull sales for EMEA in Q2 2025 from the database.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q2", "year": 2025}}`
+- **user**: ok cool
+- **assistant**: Great. Anything else?
 
-## 093 · single
+## 093 · args
 
-- **user**: Find data scientist jobs in Sydney.
-- **assistant → search_jobs** `{"query": "data scientist", "location": "Sydney"}`
+- **user**: A $62 item has 25% tax. What's the total?
+- **assistant → calculate** `{"expression": "62 * (1 + 25 / 100)"}`
 
-## 094 · single
+## 094 · multistep
 
-- **user**: From our sales table, show EMEA Q1 2025.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q1", "year": 2025}}`
+- **user**: Search data analyst intern jobs in London, then calculate how many I can apply to if I do 40% of them.
+- **assistant → search_jobs** `{"query": "data analyst intern", "location": "London"}`
+- **tool**: {"total_results": 10, "results": ["data analyst intern #1", "data analyst intern #2", "data analyst intern #3"]}
+- **assistant → calculate** `{"expression": "10 * 0.4"}`
+- **tool**: {"result": 4.0}
+- **assistant**: I found 10 data analyst intern listings in London. 40% of them is 4.
 
 ## 095 · args
 
-- **user**: Query the database: North America region sales, Q3 of 2025.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q3", "year": 2025}}`
+- **user**: From our sales table, show EMEA Q2 2024.
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q2", "year": 2024}}`
 
 ## 096 · single
 
-- **user**: Pull sales for North America in Q4 2024 from the database.
-- **assistant → query_database** `{"table": "sales", "filters": {"region": "North America", "quarter": "Q4", "year": 2024}}`
+- **user**: Search the web for recent news about TSMC.
+- **assistant → search_web** `{"query": "recent news about TSMC"}`
 
 ## 097 · args
 
-- **user**: What is the square root of 17956?
-- **assistant → calculate** `{"expression": "sqrt(17956)"}`
+- **user**: Search today's weather in Taipei and return 3 results.
+- **assistant → search_web** `{"query": "today's weather in Taipei", "num_results": 3}`
 
-## 098 · single
+## 098 · multistep
 
-- **user**: Query employees: department Marketing, location Tokyo.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Marketing", "location": "Tokyo"}}`
+- **user**: Compare EMEA sales between Q2 and Q3 2025 and tell me the growth rate.
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q2", "year": 2025}}`
+- **tool**: {"rows": [{"region": "EMEA", "quarter": "Q2", "year": 2025, "revenue": 439000}]}
+- **assistant → query_database** `{"table": "sales", "filters": {"region": "EMEA", "quarter": "Q3", "year": 2025}}`
+- **tool**: {"rows": [{"region": "EMEA", "quarter": "Q3", "year": 2025, "revenue": 411000}]}
+- **assistant → calculate** `{"expression": "(411000 - 439000) / 439000 * 100"}`
 
-## 099 · single
+## 099 · ambiguous
 
-- **user**: Query employees: department Engineering, location Berlin.
-- **assistant → query_database** `{"table": "employees", "filters": {"department": "Engineering", "location": "Berlin"}}`
+- **user**: 倫敦有什麼職缺？
+- **assistant**: 好的，請問你想找倫敦的什麼職位？
 

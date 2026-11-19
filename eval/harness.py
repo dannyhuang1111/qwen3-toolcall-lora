@@ -129,14 +129,19 @@ def run_multistep(model, tok, case, condition):
         if call["name"] != st["tool"]:
             failure = f"step{i}_wrong_tool:{call['name']}"
             break
-        errs = check_args(call["arguments"], st["spec"]) + validate_call(call)
-        if errs:
-            failure = f"step{i}_wrong_arguments"
-            break
+        schema = validate_call(call)
+        result, advance = st["result"], 1
+        if schema or check_args(call["arguments"], st["spec"]):
+            alt = st.get("alt")
+            if alt and not schema and not check_args(call["arguments"], alt["spec"]):
+                result, advance = alt["result"], 1 + alt["skip"]  # equally valid strategy
+            else:
+                failure = f"step{i}_wrong_arguments"
+                break
         msgs = msgs + [{"role": "assistant", "content": "", "tool_calls": [
             {"type": "function", "function": {"name": call["name"], "arguments": call["arguments"]}}]},
-            {"role": "tool", "content": json.dumps(st["result"])}]
-        i += 1
+            {"role": "tool", "content": json.dumps(result)}]
+        i += advance
     final = parsed["content"] if not parsed["calls"] else ""
     if failure is None and i < len(steps):
         failure = f"stopped_after_{i}_steps"

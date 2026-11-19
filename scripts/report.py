@@ -13,6 +13,9 @@ from math import comb
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "v2"
+RES = ROOT / "results" / VERSION
+TEST = ROOT / ("data/v1/test.jsonl" if VERSION == "v1" else "data/test.jsonl")
 sys.path.insert(0, str(ROOT / "eval"))
 from harness import summarize  # noqa: E402
 
@@ -27,7 +30,7 @@ METRICS = [("task_success", "Task success"), ("tool_selection_acc", "Tool select
 
 def unique_ids():
     seen, keep = set(), []
-    for line in open(ROOT / "data/test.jsonl"):
+    for line in open(TEST):
         r = json.loads(line)
         k = json.dumps(r["messages"][1:], ensure_ascii=False)
         if k not in seen:
@@ -37,7 +40,7 @@ def unique_ids():
 
 
 def load(run):
-    return {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / f"results/{run}/outputs.jsonl")}
+    return {json.loads(l)["id"]: json.loads(l) for l in open(RES / run / "outputs.jsonl")}
 
 
 def mcnemar(a, b):
@@ -65,7 +68,7 @@ def fmt(v, pct=True):
 
 def main():
     uids = unique_ids()
-    data = {run: load(run) for run, _ in RUNS if (ROOT / f"results/{run}/outputs.jsonl").exists()}
+    data = {run: load(run) for run, _ in RUNS if (RES / run / "outputs.jsonl").exists()}
     out = {"n_full": 200, "n_unique": len(uids), "runs": {}}
     for run in data:
         full = list(data[run].values())
@@ -73,7 +76,7 @@ def main():
         out["runs"][run] = {"full": summarize(full), "unique": summarize(uniq)}
 
     lines = ["# Results", "",
-             f"Test set: 200 cases, **{len(uids)} unique prompts** (primary numbers below use the unique set; "
+             f"Test set ({VERSION}): 200 cases, **{len(uids)} unique prompts** (primary numbers below use the unique set; "
              "full-set numbers in parentheses). Greedy decoding, max 256 new tokens, thinking disabled, "
              "identical tools and system prompt in every run.", "",
              "| Metric | " + " | ".join(label for run, label in RUNS if run in data) + " |",
@@ -119,8 +122,8 @@ def main():
             lines.append(f"| {a} → {b} | {why} | {fmt(sum(sa)/len(sa))} | {fmt(sum(sb)/len(sb))} | "
                          f"{bw} | {aw} | {p:.2g} | [{lo*100:+.1f}, {hi*100:+.1f}] pp |")
 
-    (ROOT / "results/summary.md").write_text("\n".join(lines) + "\n")
-    (ROOT / "results/summary.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    (RES / "summary.md").write_text("\n".join(lines) + "\n")
+    (RES / "summary.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print("\n".join(lines))
 
 

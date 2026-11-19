@@ -1,6 +1,6 @@
 # Results
 
-Test set: 200 cases, **145 unique prompts** (primary numbers below use the unique set; full-set numbers in parentheses). Greedy decoding, max 256 new tokens, thinking disabled, identical tools and system prompt in every run.
+Test set (v1): 200 cases, **145 unique prompts** (primary numbers below use the unique set; full-set numbers in parentheses). Greedy decoding, max 256 new tokens, thinking disabled, identical tools and system prompt in every run.
 
 | Metric | Base + basic prompt | Base + few-shot | Base + schema harness | LoRA + basic prompt | LoRA + schema harness |
 |---|---|---|---|---|---|

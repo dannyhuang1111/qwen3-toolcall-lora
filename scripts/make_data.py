@@ -123,6 +123,8 @@ def gen_jobs_args(r, P, held):
     city_en, city_zh = r.choice(P["cities"])
     jt, jt_en, jt_zh = r.choice([("part_time", "part-time", "兼職"), ("contract", "contract", "約聘"),
                                 ("full_time", "full-time", "全職"), ("internship", "internship", "實習")])
+    if "intern" in role_en:  # an intern role with a non-internship job type is contradictory
+        jt, jt_en, jt_zh = "internship", "internship", "實習"
     T = [
         f"Look for {jt_en} {role_en} roles in {city_en}.",
         f"I only want {jt_en} work: {role_en}, based in {city_en}.",
@@ -315,12 +317,48 @@ GREET = {"train": [("Hi!", "Hi! How can I help?"), ("Hello there", "Hello! What 
          "test": [("Hey, good morning", "Good morning! What can I help with?"), ("Cheers, thanks!", "Anytime!")]}
 
 
+WRITE_TOPICS = {
+    "train": ["rain", "coffee", "the ocean", "Monday mornings", "a lost cat", "city lights", "exams",
+              "friendship", "spring", "a robot", "the moon", "trains", "homework", "summer",
+              "deadlines", "a quiet morning", "learning to code", "a long flight", "old photos",
+              "street food", "a rainy weekend", "the first day at work"],
+    "test": ["autumn leaves", "a lighthouse", "snow", "a bakery", "mountains", "a library", "fireworks"],
+}
+WRITE_TASKS = [
+    ("Write a haiku about {t}.", "Here's a haiku about {t}:\n{T} in the light,\na quiet moment passes,\nthe day breathes again."),
+    ("Give me a short slogan about {t}.", "\"Make room for {t}.\""),
+    ("Write one sentence describing {t}.", "{T} has a way of slowing everything down."),
+    ("Suggest a title for a blog post about {t}.", "\"Notes on {t}\""),
+]
+EXTRA_CONCEPTS = {
+    "train": [("a neural network", "a model made of layers of weighted connections that learns patterns from data"),
+              ("a database index", "a structure that lets the database find rows without scanning the whole table"),
+              ("inflation", "the general rise in prices that reduces what money can buy"),
+              ("a unit test", "a small automated test that checks one piece of code in isolation"),
+              ("Docker", "a tool that packages an application with its dependencies into a portable container"),
+              ("supply and demand", "the idea that prices settle where the quantity offered meets the quantity wanted"),
+              ("a p-value", "the probability of seeing data at least this extreme if the null hypothesis were true"),
+              ("an embedding", "a vector of numbers that represents an item so similar items end up close together")],
+    "test": [("a mutex", "a lock that lets only one thread use a shared resource at a time"),
+             ("opportunity cost", "the value of the best alternative you give up when you choose something"),
+             ("a load balancer", "a component that spreads incoming requests across several servers")],
+}
+
+
 def gen_no_tool(r, pool):
-    k = r.randrange(5)
+    k = r.randrange(6)
+    if k == 3:
+        q, a = r.choice(WRITE_TASKS)
+        t = r.choice(WRITE_TOPICS[pool])
+        return q.format(t=t), a.format(t=t, T=t[0].upper() + t[1:])
+    if k == 4:
+        c, d = r.choice(EXTRA_CONCEPTS[pool] + CONCEPTS[pool])
+        u = r.choice([f"Explain {c} in one sentence.", f"What is {c}?", f"Can you briefly explain {c}?"])
+        return u, f"{c[0].upper() + c[1:]}: {d}."
     if k == 0:
         c, d = r.choice(CONCEPTS[pool])
-        u = r.choice([f"Explain {c} in one sentence.", f"What is {c}?", f"用一句話解釋 {c}"])
-        return u, f"{c[0].upper() + c[1:]} is {d}."
+        u = r.choice([f"Explain {c} in one sentence.", f"What is {c}?"])
+        return u, f"{c[0].upper() + c[1:]}: {d}."
     if k == 1:
         p, tr = r.choice(PHRASES[pool])
         lang = r.choice(list(tr))
@@ -332,9 +370,21 @@ def gen_no_tool(r, pool):
 
 def gen_ambiguous(r, pool):
     P = POOLS[pool]
-    k = r.randrange(6)
+    k = r.randrange(9)
     role = r.choice(P["roles"])[0]
-    city = r.choice(P["cities"])[0]
+    city, city_zh = r.choice(P["cities"])
+    role_zh = r.choice(P["roles"])[1]
+    if k == 6:
+        if r.random() < 0.25:
+            return "幫我上網查一下", "好的，請問你想查什麼？"
+        return (r.choice(["Look it up for me.", "Can you search that online?", "Google it please."]),
+                "Sure. What would you like me to search for?")
+    if k == 7:
+        return (r.choice([f"幫我找{city_zh}的工作", f"{city_zh}有什麼職缺？"]),
+                f"好的，請問你想找{city_zh}的什麼職位？")
+    if k == 8:
+        return (r.choice([f"幫我找{role_zh}的職缺", f"有沒有{role_zh}的工作？"]),
+                "好的，請問要找哪個城市或國家的職缺？")
     if k == 0:
         return (r.choice([f"Find {role} jobs.", f"Look for {role} openings.", f"Any {role} positions?"]),
                 f"Sure. Which city or country should I search for {role} roles in?")
@@ -343,7 +393,7 @@ def gen_ambiguous(r, pool):
                 f"Happy to. What kind of role are you looking for in {city}?")
     if k == 2:
         doc = r.choice(["my notes", "the report", "the log file", "that spreadsheet", "my resume"])
-        return f"Read {doc}.", f"Which file is {doc}? Please give me its path."
+        return f"Read {doc}.", f"Which file do you mean by \"{doc}\"? Please give me its path."
     if k == 3:
         pct = r.choice([10, 15, 20, 30])
         return (r.choice([f"What's {pct}% of it?", f"Take {pct}% off the price.", f"Add {pct}% tax to the total."]),
@@ -367,7 +417,20 @@ def tool_target(exp):
 
 
 # --------------------------------------------------------- recovery & multistep
-def gen_recovery(r, P, held):
+def gen_recovery(r, P, held, unseen=False):
+    if unseen:  # error types that never appear in training (test only)
+        if r.random() < 0.5:
+            topic, toks = r.choice(P["topics"])
+            msgs = base_msgs(f"Search the web for {topic}.") + [
+                tool_target({"tool": "search_web", "args": {"query": topic}}),
+                {"role": "tool", "content": json.dumps({"error": "timeout", "message": "The search backend timed out. Please retry."})}]
+            return msgs, {"tool": "search_web", "args": {"query": topic},
+                          "spec": {"query": {"groups": [toks]}}}
+        f = r.choice(P["files"])
+        msgs = base_msgs(f"Read {f}.") + [
+            tool_target({"tool": "read_file", "args": {"path": f}}),
+            {"role": "tool", "content": json.dumps({"error": "permission_denied", "path": f})}]
+        return msgs, {"tool": None, "reply": ""}
     k = r.randrange(4)
     if k == 0:  # rate limited -> retry same call
         text, exp = gen_jobs(r, P, held)
@@ -399,15 +462,21 @@ def gen_recovery(r, P, held):
                   "spec": {"table": {"equals_any": ["sales"]}, "filters": {"filters": args["filters"]}}}
 
 
-def multistep_scenario(r, P):
-    """Two tool calls then a final answer. Returns (user, steps, final_answer, answer_keys)."""
+def multistep_scenario(r, P, held=False):
+    """Tool calls then a final answer. Returns (user, steps, final_answer, answer_keys).
+
+    Train phrasings and held-out (test) phrasings are disjoint.
+    """
     lo, hi = (11, 499) if P is POOLS["train"] else (503, 997)
     k = r.randrange(3)
     if k == 0:
         f = r.choice(P["files"])
         nums = [r.randint(lo, hi) for _ in range(3)]
         pct = r.choice([5, 8, 10])
-        user = f"Read {f}, add up the three amounts in it and include {pct}% tax."
+        user = (f"What do the numbers in {f} come to after {pct}% tax?" if held else r.choice([
+            f"Read {f}, add up the three amounts in it and include {pct}% tax.",
+            f"Open {f}, total the numbers listed there, then add {pct}% tax.",
+            f"Using the figures in {f}, give me the sum plus {pct}% tax."]))
         expr = f"({nums[0]} + {nums[1]} + {nums[2]}) * {1 + pct / 100}"
         val = round(safe_eval(expr), 2)
         steps = [("read_file", {"path": f}, {"path": {"equals_any": [f]}},
@@ -419,14 +488,23 @@ def multistep_scenario(r, P):
         reg, q, y = r.choice(P["regions"]), r.choice(["Q1", "Q2"]), r.choice([2025, 2026])
         q2 = {"Q1": "Q2", "Q2": "Q3"}[q]
         s1, s2 = r.randint(lo, hi) * 1000, r.randint(lo, hi) * 1000
-        user = f"Compare {reg} sales between {q} and {q2} {y} and tell me the growth rate."
+        user = (f"How much did {reg} revenue grow from {q} to {q2} {y}, in percent?" if held else r.choice([
+            f"Compare {reg} sales between {q} and {q2} {y} and tell me the growth rate.",
+            f"What's the quarter-over-quarter sales growth for {reg} from {q} to {q2} {y}?"]))
         expr = f"({s2} - {s1}) / {s1} * 100"
         val = round(safe_eval(expr), 2)
         f1 = {"region": reg, "quarter": q, "year": y}
         f2 = {"region": reg, "quarter": q2, "year": y}
+        both = [{"region": reg, "quarter": q, "year": y, "revenue": s1},
+                {"region": reg, "quarter": q2, "year": y, "revenue": s2}]
+        # step 0 also accepts one whole-year query (region + year, no quarter filter),
+        # which returns both rows and skips step 1; graded in eval/harness.py
+        alt = {"spec": {"table": {"equals_any": ["sales"]},
+                        "filters": {"filters": {"region": reg, "year": y}, "forbid": ["quarter"]}},
+               "result": {"rows": both}, "skip": 1}
         steps = [("query_database", {"table": "sales", "filters": f1},
                   {"table": {"equals_any": ["sales"]}, "filters": {"filters": f1}},
-                  {"rows": [{"region": reg, "quarter": q, "year": y, "revenue": s1}]}),
+                  {"rows": [{"region": reg, "quarter": q, "year": y, "revenue": s1}]}, alt),
                  ("query_database", {"table": "sales", "filters": f2},
                   {"table": {"equals_any": ["sales"]}, "filters": {"filters": f2}},
                   {"rows": [{"region": reg, "quarter": q2, "year": y, "revenue": s2}]})]
@@ -437,7 +515,10 @@ def multistep_scenario(r, P):
     role_en, _, g_en, g_zh = r.choice(P["roles"])
     city = r.choice(P["cities"])[0]
     n = r.randint(3, 12)
-    user = f"Search {role_en} jobs in {city}, then calculate how many I can apply to if I do 40% of them."
+    n = r.choice([5, 10, 15, 20, 25])  # 40% of these is a whole number
+    user = (f"I plan to apply to 40% of the {role_en} openings in {city}. How many is that?" if held else r.choice([
+        f"Search {role_en} jobs in {city}, then calculate how many I can apply to if I do 40% of them.",
+        f"Find {role_en} listings in {city} and work out what 40% of the total is."]))
     expr = f"{n} * 0.4"
     val = round(safe_eval(expr), 2)
     steps = [("search_jobs", {"query": role_en, "location": city},
@@ -453,7 +534,7 @@ def multistep_training_rows(r, P):
     user, steps, final, _ = multistep_scenario(r, P)
     msgs = base_msgs(user)
     rows = []
-    for i, (name, args, _, result) in enumerate(steps):
+    for i, (name, args, _, result, *_alt) in enumerate(steps):
         call = {"role": "assistant", "content": "", "tool_calls": [tc(name, args)]}
         if i > 0:
             rows.append(msgs + [call])
@@ -469,9 +550,9 @@ TEST_MIX = {"single": 60, "args": 40, "no_tool": 30, "ambiguous": 25, "recovery"
 
 def build_train(r, mix, pool="train"):
     P = POOLS[pool]
-    rows = []
+    rows, seen = [], set()  # exact duplicates dropped across all categories
     for cat, n in mix.items():
-        got, seen, tries = [], set(), 0
+        got, tries = [], 0
         while len(got) < n and tries < n * 50:
             tries += 1
             if cat in ("single", "args"):
@@ -497,11 +578,14 @@ def build_train(r, mix, pool="train"):
     return rows
 
 
-def build_test(r, mix):
+def build_test(r, mix, exclude=frozenset()):
+    """Unique test prompts only; any user message seen in training is regenerated."""
     P = POOLS["test"]
-    rows = []
+    rows, seen = [], set()
     for cat, n in mix.items():
-        for i in range(n):
+        i = tries = 0
+        while i < n and tries < n * 200:
+            tries += 1
             held = i % 2 == 0
             split = "ood" if held else "iid_template"
             if cat in ("single", "args"):
@@ -509,20 +593,30 @@ def build_test(r, mix):
                 text, exp = g(r, P, held)
                 msgs, expect = base_msgs(text), {"tool": exp["tool"], "spec": exp["spec"]}
             elif cat in ("no_tool", "ambiguous"):
-                pool = (NO_TOOL if cat == "no_tool" else AMBIGUOUS)["test"]
-                u, _ = pool[i % len(pool)]
-                msgs, expect, split = base_msgs(u), {"tool": None}, "ood"
+                u, _ = (gen_no_tool if cat == "no_tool" else gen_ambiguous)(r, "test")
+                msgs, expect = base_msgs(u), {"tool": None}
+                split = "test_pool"
             elif cat == "recovery":
-                msgs, exp = gen_recovery(r, P, held)
+                unseen = i % 3 == 2
+                msgs, exp = gen_recovery(r, P, held, unseen=unseen)
                 expect = {"tool": exp["tool"], "spec": exp.get("spec", {})}
+                if unseen:
+                    split = "unseen_error"
             else:
-                user, steps, _, keys = multistep_scenario(r, P)
+                user, steps, _, keys = multistep_scenario(r, P, held)
                 msgs = base_msgs(user)
-                expect = {"steps": [{"tool": s[0], "spec": s[2], "result": s[3]} for s in steps],
+                expect = {"steps": [{"tool": s[0], "spec": s[2], "result": s[3],
+                                     **({"alt": s[4]} if len(s) > 4 else {})} for s in steps],
                           "answer_contains": keys}
-                split = "ood"
+            key = json.dumps(msgs[1:], ensure_ascii=False)
+            if key in seen or msgs[1]["content"] in exclude:
+                continue
+            seen.add(key)
             rows.append({"messages": msgs, "tools": TOOLS,
                          "meta": {"id": f"{cat}-{i:03d}", "category": cat, "split": split, "expect": expect}})
+            i += 1
+        if i < n:
+            print(f"warning: test category {cat} only has {i} unique prompts (wanted {n})")
     return rows
 
 
@@ -546,6 +640,7 @@ def main():
     ap.add_argument("--out", default="data")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--scale", type=float, default=1.0, help="multiply train mix (0.1 -> 100 rows)")
+    ap.add_argument("--max-tokens", type=int, default=1024)
     a = ap.parse_args()
     r = random.Random(a.seed)
     out = Path(a.out)
@@ -553,9 +648,21 @@ def main():
     mix = {k: max(1, round(v * a.scale)) for k, v in TRAIN_MIX.items()}
     train = build_train(r, mix)
     valid = build_train(random.Random(a.seed + 1), {k: max(1, round(v / 10)) for k, v in TRAIN_MIX.items()})
-    test = build_test(random.Random(a.seed + 2), TEST_MIX)
+    tr_users = {m["content"] for row in train + valid for m in row["messages"] if m["role"] == "user"}
+    test = build_test(random.Random(a.seed + 2), TEST_MIX, exclude=tr_users)
     for rows in (train, valid, test):
         validate_rows(rows)
+    # drop training rows that would be truncated at --max-seq-length 1024
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained("mlx-community/Qwen3-8B-4bit")
+
+    def n_tokens(row):
+        return len(tok.apply_chat_template(row["messages"], tools=TOOLS, tokenize=True))
+
+    for name, rows in (("train", train), ("valid", valid)):
+        before = len(rows)
+        rows[:] = [x for x in rows if n_tokens(x) <= a.max_tokens]
+        print(f"{name}: dropped {before - len(rows)} rows longer than {a.max_tokens} tokens")
     # self-check: every test spec is satisfied by its own reference arguments is covered in tests/
     for name, rows in (("train", train), ("valid", valid), ("test", test)):
         with open(out / f"{name}.jsonl", "w") as f:

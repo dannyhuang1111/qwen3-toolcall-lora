@@ -249,4 +249,7 @@ def check_args(args: dict, spec: dict) -> list:
                 got = val.get(col)
                 if got is None or _norm(got) != _norm(want):
                     bad.append(f"filter {col}={got!r} want {want!r}")
+            for col in rule.get("forbid", []):
+                if col in val:
+                    bad.append(f"filter {col} should be absent")
     return bad

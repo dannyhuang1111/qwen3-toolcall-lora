@@ -65,3 +65,34 @@ def test_no_tool_grading_and_numbers():
     g = grade_single(parse_output("<think>\n\n</think>\n\nWhich city?"), {"tool": None})
     assert g["success"] and g["pred_tool"] is None
     assert numbers_in("total is 1,234.5 and 7%") == [1234.5, 7.0]
+
+
+def test_forbid_rule_for_whole_year_alternative():
+    spec = {"filters": {"filters": {"region": "LATAM", "year": 2025}, "forbid": ["quarter"]}}
+    assert check_args({"filters": {"region": "LATAM", "year": 2025}}, spec) == []
+    assert check_args({"filters": {"region": "LATAM", "year": 2025, "quarter": "Q3"}}, spec)
+
+
+def test_v2_test_set_is_unique_and_disjoint():
+    rows = [json.loads(l) for l in open(ROOT / "data/test.jsonl")]
+    keys = [json.dumps(r["messages"][1:], ensure_ascii=False) for r in rows]
+    assert len(keys) == len(set(keys)) == 200
+    train_users = {m["content"] for l in open(ROOT / "data/train.jsonl")
+                   for m in json.loads(l)["messages"] if m["role"] == "user"}
+    assert not any(r["messages"][1]["content"] in train_users for r in rows)
+
+
+def test_multistep_accepts_whole_year_alternative(monkeypatch):
+    import harness
+    case = next(json.loads(l) for l in open(ROOT / "data/test.jsonl")
+                if json.loads(l)["meta"]["category"] == "multistep"
+                and any("alt" in s for s in json.loads(l)["meta"]["expect"]["steps"]))
+    steps = case["meta"]["expect"]["steps"]
+    alt_filters = steps[0]["alt"]["spec"]["filters"]["filters"]
+    calc = steps[2]["spec"]["expression"]["numeric"]
+    outs = iter([render_call("query_database", {"table": "sales", "filters": alt_filters}),
+                 render_call("calculate", {"expression": repr(calc)}),
+                 f"The growth rate is {round(calc, 2)}%."])
+    monkeypatch.setattr(harness, "run_model", lambda *a, **k: (next(outs), 0.0, 0))
+    grade, _ = harness.run_multistep(None, None, case, "basic")
+    assert grade["success"], grade
