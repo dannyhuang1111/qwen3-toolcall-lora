@@ -3,6 +3,3 @@ __pycache__/
 .pytest_cache/
 adapters/*/0*_adapters.safetensors
 results/v2/fullval/data/
-eval/apply_replay.py
-eval/apply_replay_cases.json
-results/apply_replay/

@@ -1,0 +1,40 @@
+{"q": "email address*", "answer": "candidate.guess@example.com", "ok": false, "prod": "Singapore", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 2.43}
+{"q": "First name*", "answer": "CHEN", "ok": false, "prod": "YI-AN", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.46}
+{"q": "location (city)*", "answer": "Singapore", "ok": true, "prod": "Singapore", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.71}
+{"q": "Institution*", "answer": "ENU", "ok": true, "prod": "Example National University", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.54}
+{"q": "School*", "answer": "ENU", "ok": true, "prod": "Albertus Magnus College", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.47}
+{"q": "Degree*", "answer": "MSc", "ok": false, "prod": "Master's Degree", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.45}
+{"q": "What month is your expected graduation?*", "answer": "December", "ok": false, "prod": "June", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.56}
+{"q": "What year is your expected graduation?*", "answer": "2027", "ok": true, "prod": "2027", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.65}
+{"q": "When do you graduate?", "answer": "2027-06-30", "ok": true, "prod": "2026", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.81}
+{"q": "I am currently doing my Diploma / Undergraduate / Postgraduate*", "answer": "Postgraduate", "ok": true, "prod": "Diploma", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.6}
+{"q": "Are you looking for a Part-time or Full-time Internship?*", "answer": "Full-time", "ok": true, "prod": "Part-Time (Less than 5 days per week)", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.6}
+{"q": "I am available for internship from Jan to May 2027*", "answer": "Jan-May 2027", "ok": false, "prod": "Yes", "prod_ok": true, "words": 2, "repetition": false, "tool_call_leak": false, "latency_s": 1.73}
+{"q": "I am available for internship from May to Aug 2027*", "answer": "2027-01-11", "ok": false, "prod": "Yes", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.98}
+{"q": "I am available for internship from Aug to Dec 2027*", "answer": "11  \n2027  \nJan-Jun", "ok": false, "prod": "Yes", "prod_ok": false, "words": 3, "repetition": false, "tool_call_leak": false, "latency_s": 1.97}
+{"q": "Are you a Singaporean Citizen, Permanent Resident, Foreigner eligible for a Work Holiday Pass?", "answer": "Foreigner", "ok": true, "prod": "Student Pass Holder in Singapore", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.65}
+{"q": "Are you Singaporean or Singapore Permanent Resident?*", "answer": "No", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.62}
+{"q": "Are you legally authorized to work in Singapore?*", "answer": "Yes", "ok": true, "prod": "Yes", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.62}
+{"q": "Will you require any visa sponsorship in order to work in Singapore upon graduation?*", "answer": "No", "ok": true, "prod": "No", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.68}
+{"q": "Phone country code*", "answer": "65", "ok": false, "prod": "Andorra (+376)", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.8}
+{"q": "Are you a friend or family of a current employee of the company?*", "answer": "No", "ok": true, "prod": "Yes", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.78}
+{"q": "I confirm that I have read and acknowledged the Recruitment Privacy Notice*", "answer": "Read", "ok": false, "prod": "No", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.63}
+{"q": "We must fill this position urgently. Can you start immediately?*", "answer": "No", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.55}
+{"q": "Can you commit for at least 6 months of internship?*", "answer": "Yes", "ok": false, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.54}
+{"q": "Are you able to commit to more than 6 months?*", "answer": "No", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.58}
+{"q": "What is your expected monthly salary? (numbers only)*", "answer": "1200", "ok": true, "prod": "1200", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.68}
+{"q": "What is the duration of your internship availability? (# months)*", "answer": "6", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.55}
+{"q": "please specify your internship start date (dd/mm/yyyy).", "answer": "11/01/2027", "ok": true, "prod": "11/01/2027", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.77}
+{"q": "please specify your internship end date (dd/mm/yyyy).", "answer": "31/05/2027", "ok": false, "prod": "30/06/2027", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.79}
+{"q": "how many days per week are you able to commit to the internship?", "answer": "5", "ok": true, "prod": "5", "prod_ok": true, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.55}
+{"q": "How many years of work experience do you have with Java?*", "answer": "0", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.53}
+{"q": "How many years of work experience do you have with Python?*", "answer": "2", "ok": false, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.54}
+{"q": "How many years of work experience do you have with SQL?*", "answer": "2", "ok": false, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.55}
+{"q": "How many years of work experience do you have with Power BI?*", "answer": "2", "ok": false, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.54}
+{"q": "What is your level of proficiency in Chinese?*", "answer": "4", "ok": false, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.54}
+{"q": "How did you hear about this job?*", "answer": "ENU Career  \n123456", "ok": false, "prod": null, "prod_ok": null, "words": 3, "repetition": false, "tool_call_leak": false, "latency_s": 1.83}
+{"q": "Have you previously worked for this company?*", "answer": "No", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.54}
+{"q": "Notice period*", "answer": "3 months", "ok": false, "prod": null, "prod_ok": null, "words": 2, "repetition": false, "tool_call_leak": false, "latency_s": 1.48}
+{"q": "Nationality*", "answer": "Malaysia", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.57}
+{"q": "Is this internship required to be credit-bearing as part of your academic programme?*", "answer": "Yes", "ok": true, "prod": null, "prod_ok": null, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.62}
+{"q": "Facebook", "answer": "N/A", "ok": true, "prod": "N/A + 中文說明", "prod_ok": false, "words": 1, "repetition": false, "tool_call_leak": false, "latency_s": 1.46}

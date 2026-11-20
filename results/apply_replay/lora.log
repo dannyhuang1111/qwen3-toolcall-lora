@@ -1,0 +1,44 @@
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3894.83it/s]
+XX email address* -> jv987654321
+XX First name* -> Jen Chien
+XX location (city)* -> 新加坡
+XX Institution* -> 範例國立大學
+XX School* -> 範例國立大學
+XX Degree* -> MSc
+XX What month is your expected graduation?* -> December
+OK What year is your expected graduation?* -> 2027
+OK When do you graduate? -> 2027
+XX I am currently doing my Diploma / Undergraduate / Postgradua -> MSc
+OK Are you looking for a Part-time or Full-time Internship?* -> Full-time
+XX I am available for internship from Jan to May 2027* -> 11-01-2027
+XX I am available for internship from May to Aug 2027* -> 2027-01-11
+XX I am available for internship from Aug to Dec 2027* -> 11
+OK Are you a Singaporean Citizen, Permanent Resident, Foreigner -> Foreigner
+OK Are you Singaporean or Singapore Permanent Resident?* -> No
+XX Are you legally authorized to work in Singapore?* -> Student Pass
+OK Will you require any visa sponsorship in order to work in Si -> No
+XX Phone country code* -> 65
+OK Are you a friend or family of a current employee of the comp -> No
+XX I confirm that I have read and acknowledged the Recruitment  -> 1
+OK We must fill this position urgently. Can you start immediate -> No
+XX Can you commit for at least 6 months of internship?* -> 6
+XX Are you able to commit to more than 6 months?* -> 6
+OK What is your expected monthly salary? (numbers only)* -> 1200
+OK What is the duration of your internship availability? (# mon -> 6
+OK please specify your internship start date (dd/mm/yyyy). -> 11/01/2027
+XX please specify your internship end date (dd/mm/yyyy). -> 31/05/2027
+OK how many days per week are you able to commit to the interns -> 5
+OK How many years of work experience do you have with Java?* -> 0
+XX How many years of work experience do you have with Python?* -> 2
+XX How many years of work experience do you have with SQL?* -> 2
+XX How many years of work experience do you have with Power BI? -> 2
+XX What is your level of proficiency in Chinese?* -> 2
+XX How did you hear about this job?* -> ENU
+OK Have you previously worked for this company?* -> No
+XX Notice period* -> 3 months
+XX Nationality* -> 馬來西亞
+OK Is this internship required to be credit-bearing as part of  -> Yes
+OK Facebook -> N/A
+[watchdog] done status=ok rc=0 wall=73s peak_rss=1.16GB min_avail=1.68GB paused=0s

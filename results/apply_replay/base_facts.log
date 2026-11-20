@@ -1,0 +1,44 @@
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4784.38it/s]
+OK email address* -> candidate@example.com
+OK First name* -> YI-AN
+OK location (city)* -> Singapore
+OK Institution* -> Example National University
+OK School* -> ENU
+XX Degree* -> MSc
+OK What month is your expected graduation?* -> June
+OK What year is your expected graduation?* -> 2027
+OK When do you graduate? -> June 2027
+OK I am currently doing my Diploma / Undergraduate / Postgradua -> Postgraduate
+OK Are you looking for a Part-time or Full-time Internship?* -> Full-time
+XX I am available for internship from Jan to May 2027* -> 11   1   5   5.5   5.5   5.5   5.5   5.5   5.5   5.5   5.5  
+XX I am available for internship from May to Aug 2027* -> 11   No   No
+XX I am available for internship from Aug to Dec 2027* -> 11   1200   No
+XX Are you a Singaporean Citizen, Permanent Resident, Foreigner -> No
+OK Are you Singaporean or Singapore Permanent Resident?* -> No
+XX Are you legally authorized to work in Singapore?* -> Student Pass
+OK Will you require any visa sponsorship in order to work in Si -> No
+OK Phone country code* -> +65
+OK Are you a friend or family of a current employee of the comp -> No
+OK I confirm that I have read and acknowledged the Recruitment  -> Yes
+OK We must fill this position urgently. Can you start immediate -> No
+OK Can you commit for at least 6 months of internship?* -> No
+OK Are you able to commit to more than 6 months?* -> No
+OK What is your expected monthly salary? (numbers only)* -> Negotiable   1200   Negotiable
+OK What is the duration of your internship availability? (# mon -> 5.5
+OK please specify your internship start date (dd/mm/yyyy). -> 11/01/2027
+OK please specify your internship end date (dd/mm/yyyy). -> 30/06/2027
+OK how many days per week are you able to commit to the interns -> 5
+OK How many years of work experience do you have with Java?* -> 0
+OK How many years of work experience do you have with Python?* -> 4
+OK How many years of work experience do you have with SQL?* -> 1
+OK How many years of work experience do you have with Power BI? -> 0
+OK What is your level of proficiency in Chinese?* -> Native
+OK How did you hear about this job?* -> LinkedIn
+OK Have you previously worked for this company?* -> No
+OK Notice period* -> Not applicable
+OK Nationality* -> Malaysia
+OK Is this internship required to be credit-bearing as part of  -> Yes
+OK Facebook -> N/A
+[watchdog] done status=ok rc=0 wall=112s peak_rss=0.67GB min_avail=1.67GB paused=0s

@@ -55,7 +55,7 @@ On the full set, iteration 50 has the *worst* loss of the four, so the 10-batch 
 
 ## Downstream check: a task the adapter was not trained for
 
-The adapter was also replayed offline on a real downstream prompt: the short-answer form-filling prompt of a personal job-application agent, which runs the same base model. The test set was 40 real form questions from that agent's logs, graded against the candidate's own answer sheet. Nothing was submitted. The prompt, questions and outputs contain personal data and are not in this repository.
+The adapter was also replayed offline on a real downstream prompt: the short-answer form-filling prompt of a personal job-application agent, which runs the same base model. The test set was 40 real form questions from that agent's logs, graded against the candidate's own answer sheet. Nothing was submitted. The candidate's personal details are replaced by a fictional placeholder profile (`Yi-An Chen`, `candidate@example.com`) in [eval/apply_replay.py](eval/apply_replay.py), [the questions](eval/apply_replay_cases.json) and [the outputs](results/apply_replay/). The scores were computed before the replacement, and the replacement was applied consistently to answers and answer keys.
 
 | | Original agent prompt | Prompt with the candidate's fact sheet |
 |---|---|---|

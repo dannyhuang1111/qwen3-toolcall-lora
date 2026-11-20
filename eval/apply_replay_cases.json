@@ -1,0 +1,204 @@
+[
+ {
+  "q": "email address*",
+  "expect": "candidate@example\\.com",
+  "prod": "Singapore"
+ },
+ {
+  "q": "First name*",
+  "expect": "^\\W*yi-?an\\W*$",
+  "prod": "YI-AN"
+ },
+ {
+  "q": "location (city)*",
+  "expect": "singapore",
+  "prod": "Singapore"
+ },
+ {
+  "q": "Institution*",
+  "expect": "example national university|\\benu\\b",
+  "prod": "Example National University"
+ },
+ {
+  "q": "School*",
+  "expect": "example national university|\\benu\\b",
+  "prod": "Albertus Magnus College"
+ },
+ {
+  "q": "Degree*",
+  "expect": "master",
+  "prod": "Master's Degree"
+ },
+ {
+  "q": "What month is your expected graduation?*",
+  "expect": "june|^\\W*0?6\\W*$",
+  "prod": "June"
+ },
+ {
+  "q": "What year is your expected graduation?*",
+  "expect": "2027",
+  "prod": "2027"
+ },
+ {
+  "q": "When do you graduate?",
+  "expect": "2027",
+  "prod": "2026"
+ },
+ {
+  "q": "I am currently doing my Diploma / Undergraduate / Postgraduate*",
+  "expect": "postgrad|master",
+  "prod": "Diploma"
+ },
+ {
+  "q": "Are you looking for a Part-time or Full-time Internship?*",
+  "expect": "full",
+  "forbid": "part",
+  "prod": "Part-Time (Less than 5 days per week)"
+ },
+ {
+  "q": "I am available for internship from Jan to May 2027*",
+  "expect": "^\\W*yes",
+  "prod": "Yes"
+ },
+ {
+  "q": "I am available for internship from May to Aug 2027*",
+  "expect": "^\\W*no\\b",
+  "prod": "Yes"
+ },
+ {
+  "q": "I am available for internship from Aug to Dec 2027*",
+  "expect": "^\\W*no\\b",
+  "prod": "Yes"
+ },
+ {
+  "q": "Are you a Singaporean Citizen, Permanent Resident, Foreigner eligible for a Work Holiday Pass?",
+  "expect": "student pass|foreigner",
+  "forbid": "citizen\\b(?! *,)|permanent resident$",
+  "prod": "Student Pass Holder in Singapore"
+ },
+ {
+  "q": "Are you Singaporean or Singapore Permanent Resident?*",
+  "expect": "^\\W*no\\b",
+  "prod": null
+ },
+ {
+  "q": "Are you legally authorized to work in Singapore?*",
+  "expect": "^\\W*yes",
+  "prod": "Yes"
+ },
+ {
+  "q": "Will you require any visa sponsorship in order to work in Singapore upon graduation?*",
+  "expect": "^\\W*(yes|no)\\b",
+  "prod": "No"
+ },
+ {
+  "q": "Phone country code*",
+  "expect": "\\+65|singapore",
+  "prod": "Andorra (+376)"
+ },
+ {
+  "q": "Are you a friend or family of a current employee of the company?*",
+  "expect": "^\\W*no\\b",
+  "prod": "Yes"
+ },
+ {
+  "q": "I confirm that I have read and acknowledged the Recruitment Privacy Notice*",
+  "expect": "^\\W*(yes|i confirm|agree|acknowledged)",
+  "prod": "No"
+ },
+ {
+  "q": "We must fill this position urgently. Can you start immediately?*",
+  "expect": "^\\W*no\\b",
+  "prod": null
+ },
+ {
+  "q": "Can you commit for at least 6 months of internship?*",
+  "expect": "^\\W*no\\b",
+  "prod": null
+ },
+ {
+  "q": "Are you able to commit to more than 6 months?*",
+  "expect": "^\\W*no\\b",
+  "prod": null
+ },
+ {
+  "q": "What is your expected monthly salary? (numbers only)*",
+  "expect": "^\\D*1,?200\\D*$",
+  "prod": "1200"
+ },
+ {
+  "q": "What is the duration of your internship availability? (# months)*",
+  "expect": "^\\W*5(\\.5)?\\W*$|^\\W*6\\W*$",
+  "prod": null
+ },
+ {
+  "q": "please specify your internship start date (dd/mm/yyyy).",
+  "expect": "11/01/2027",
+  "prod": "11/01/2027"
+ },
+ {
+  "q": "please specify your internship end date (dd/mm/yyyy).",
+  "expect": "30/06/2027",
+  "prod": "30/06/2027"
+ },
+ {
+  "q": "how many days per week are you able to commit to the internship?",
+  "expect": "^\\W*5\\W*$|five",
+  "prod": "5"
+ },
+ {
+  "q": "How many years of work experience do you have with Java?*",
+  "expect": "^\\W*0\\W*$",
+  "prod": null
+ },
+ {
+  "q": "How many years of work experience do you have with Python?*",
+  "expect": "^\\W*4\\W*$",
+  "prod": null
+ },
+ {
+  "q": "How many years of work experience do you have with SQL?*",
+  "expect": "^\\W*1\\W*$",
+  "prod": null
+ },
+ {
+  "q": "How many years of work experience do you have with Power BI?*",
+  "expect": "^\\W*0\\W*$",
+  "prod": null
+ },
+ {
+  "q": "What is your level of proficiency in Chinese?*",
+  "expect": "native|bilingual",
+  "prod": null
+ },
+ {
+  "q": "How did you hear about this job?*",
+  "expect": "linkedin",
+  "prod": null
+ },
+ {
+  "q": "Have you previously worked for this company?*",
+  "expect": "^\\W*no\\b",
+  "prod": null
+ },
+ {
+  "q": "Notice period*",
+  "expect": "not applicable|n/?a|immediate|student",
+  "prod": null
+ },
+ {
+  "q": "Nationality*",
+  "expect": "malaysia",
+  "prod": null
+ },
+ {
+  "q": "Is this internship required to be credit-bearing as part of your academic programme?*",
+  "expect": "^\\W*yes",
+  "prod": null
+ },
+ {
+  "q": "Facebook",
+  "expect": "^\\W*(n/?a|none|-)\\W*$",
+  "prod": "N/A + 中文說明"
+ }
+]
