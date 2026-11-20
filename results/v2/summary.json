@@ -1,0 +1,1145 @@
+{
+  "n_full": 200,
+  "n_unique": 200,
+  "runs": {
+    "base_basic": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.8,
+        "argument_acc": 0.7647,
+        "schema_validity": 0.9833,
+        "no_tool_precision": 0.7049,
+        "no_tool_recall": 0.7049,
+        "multistep_success": 0.15,
+        "task_success": 0.685,
+        "latency_median_s": 4.799,
+        "latency_p90_s": 5.963,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.85
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.6765
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.7391
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.6727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 0.375
+          }
+        },
+        "errors": {
+          "called_tool_when_not_needed": 18,
+          "missed_tool_call": 18,
+          "wrong_arguments": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 6,
+          "schema_error": 3,
+          "stopped_after_1_steps": 2,
+          "step0_wrong_tool": 1,
+          "step1_wrong_arguments": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.8,
+        "argument_acc": 0.7647,
+        "schema_validity": 0.9833,
+        "no_tool_precision": 0.7049,
+        "no_tool_recall": 0.7049,
+        "multistep_success": 0.15,
+        "task_success": 0.685,
+        "latency_median_s": 4.799,
+        "latency_p90_s": 5.963,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.85
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.6765
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.7391
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.6727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 0.375
+          }
+        },
+        "errors": {
+          "called_tool_when_not_needed": 18,
+          "missed_tool_call": 18,
+          "wrong_arguments": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 6,
+          "schema_error": 3,
+          "stopped_after_1_steps": 2,
+          "step0_wrong_tool": 1,
+          "step1_wrong_arguments": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.45,
+        "announced_without_call": 21
+      }
+    },
+    "base_fewshot": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.8889,
+        "argument_acc": 0.8151,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.7887,
+        "no_tool_recall": 0.918,
+        "multistep_success": 0.1,
+        "task_success": 0.775,
+        "latency_median_s": 5.307,
+        "latency_p90_s": 6.592,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.84
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.1
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 0.9667
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.4
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.7059
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.7826
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.9091
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 0.375
+          }
+        },
+        "errors": {
+          "missed_tool_call": 15,
+          "wrong_arguments": 7,
+          "stopped_after_2_steps": 6,
+          "called_tool_when_not_needed": 5,
+          "stopped_after_1_steps": 5,
+          "stopped_after_0_steps": 5,
+          "step0_wrong_tool": 1,
+          "step1_wrong_arguments": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.8889,
+        "argument_acc": 0.8151,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.7887,
+        "no_tool_recall": 0.918,
+        "multistep_success": 0.1,
+        "task_success": 0.775,
+        "latency_median_s": 5.307,
+        "latency_p90_s": 6.592,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.84
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.1
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 0.9667
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.4
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.7059
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.7826
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.9091
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 0.375
+          }
+        },
+        "errors": {
+          "missed_tool_call": 15,
+          "wrong_arguments": 7,
+          "stopped_after_2_steps": 6,
+          "called_tool_when_not_needed": 5,
+          "stopped_after_1_steps": 5,
+          "stopped_after_0_steps": 5,
+          "step0_wrong_tool": 1,
+          "step1_wrong_arguments": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.6,
+        "announced_without_call": 15
+      }
+    },
+    "base_harness": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.7833,
+        "argument_acc": 0.7647,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.6719,
+        "no_tool_recall": 0.7049,
+        "multistep_success": 0.15,
+        "task_success": 0.685,
+        "latency_median_s": 4.703,
+        "latency_p90_s": 5.925,
+        "harness_retries": 4,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.85
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.6765
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.7391
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.6727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 0.375
+          }
+        },
+        "errors": {
+          "missed_tool_call": 21,
+          "called_tool_when_not_needed": 18,
+          "wrong_arguments": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 6,
+          "stopped_after_1_steps": 2,
+          "step0_wrong_tool": 1,
+          "step1_wrong_arguments": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.7833,
+        "argument_acc": 0.7647,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.6719,
+        "no_tool_recall": 0.7049,
+        "multistep_success": 0.15,
+        "task_success": 0.685,
+        "latency_median_s": 4.703,
+        "latency_p90_s": 5.925,
+        "harness_retries": 4,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.28
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.85
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.6765
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.7391
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.6727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 0.375
+          }
+        },
+        "errors": {
+          "missed_tool_call": 21,
+          "called_tool_when_not_needed": 18,
+          "wrong_arguments": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 6,
+          "stopped_after_1_steps": 2,
+          "step0_wrong_tool": 1,
+          "step1_wrong_arguments": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.45,
+        "announced_without_call": 24
+      }
+    },
+    "lora200_basic": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.95,
+        "argument_acc": 0.958,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.9643,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.2,
+        "task_success": 0.86,
+        "latency_median_s": 4.663,
+        "latency_p90_s": 5.309,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.2
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.8088
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8841
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "called_tool_when_not_needed": 7,
+          "stopped_after_1_steps": 7,
+          "wrong_arguments": 3,
+          "stopped_after_0_steps": 3,
+          "missed_tool_call": 2,
+          "step0_wrong_arguments": 2,
+          "stopped_after_2_steps": 2,
+          "step0_wrong_tool": 1,
+          "final_answer_wrong": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.95,
+        "argument_acc": 0.958,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.9643,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.2,
+        "task_success": 0.86,
+        "latency_median_s": 4.663,
+        "latency_p90_s": 5.309,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.2
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.8088
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8841
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "called_tool_when_not_needed": 7,
+          "stopped_after_1_steps": 7,
+          "wrong_arguments": 3,
+          "stopped_after_0_steps": 3,
+          "missed_tool_call": 2,
+          "step0_wrong_arguments": 2,
+          "stopped_after_2_steps": 2,
+          "step0_wrong_tool": 1,
+          "final_answer_wrong": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.55,
+        "announced_without_call": 4
+      }
+    },
+    "lora200_harness": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.95,
+        "argument_acc": 0.958,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.9643,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.2,
+        "task_success": 0.86,
+        "latency_median_s": 4.668,
+        "latency_p90_s": 5.336,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.2
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.8088
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8841
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "called_tool_when_not_needed": 7,
+          "stopped_after_1_steps": 7,
+          "wrong_arguments": 3,
+          "stopped_after_0_steps": 3,
+          "missed_tool_call": 2,
+          "step0_wrong_arguments": 2,
+          "stopped_after_2_steps": 2,
+          "step0_wrong_tool": 1,
+          "final_answer_wrong": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.95,
+        "argument_acc": 0.958,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.9643,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.2,
+        "task_success": 0.86,
+        "latency_median_s": 4.668,
+        "latency_p90_s": 5.336,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.2
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.9167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.8088
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8841
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "called_tool_when_not_needed": 7,
+          "stopped_after_1_steps": 7,
+          "wrong_arguments": 3,
+          "stopped_after_0_steps": 3,
+          "missed_tool_call": 2,
+          "step0_wrong_arguments": 2,
+          "stopped_after_2_steps": 2,
+          "step0_wrong_tool": 1,
+          "final_answer_wrong": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.55,
+        "announced_without_call": 4
+      }
+    },
+    "lora_basic": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.9389,
+        "argument_acc": 0.8992,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.931,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.15,
+        "task_success": 0.82,
+        "latency_median_s": 4.798,
+        "latency_p90_s": 5.684,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.8167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.75
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8261
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "wrong_arguments": 8,
+          "called_tool_when_not_needed": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 7,
+          "missed_tool_call": 4,
+          "step1_wrong_arguments": 2,
+          "step0_wrong_tool": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.9389,
+        "argument_acc": 0.8992,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.931,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.15,
+        "task_success": 0.82,
+        "latency_median_s": 4.798,
+        "latency_p90_s": 5.684,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.8167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.75
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8261
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "wrong_arguments": 8,
+          "called_tool_when_not_needed": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 7,
+          "missed_tool_call": 4,
+          "step1_wrong_arguments": 2,
+          "step0_wrong_tool": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.35,
+        "announced_without_call": 7
+      }
+    },
+    "lora_harness": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.9389,
+        "argument_acc": 0.8992,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.931,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.15,
+        "task_success": 0.82,
+        "latency_median_s": 4.796,
+        "latency_p90_s": 5.653,
+        "harness_retries": 1,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.8167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.75
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8261
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "wrong_arguments": 8,
+          "called_tool_when_not_needed": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 7,
+          "missed_tool_call": 4,
+          "step1_wrong_arguments": 2,
+          "step0_wrong_tool": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.9389,
+        "argument_acc": 0.8992,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.931,
+        "no_tool_recall": 0.8852,
+        "multistep_success": 0.15,
+        "task_success": 0.82,
+        "latency_median_s": 4.796,
+        "latency_p90_s": 5.653,
+        "harness_retries": 1,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 0.72
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 0.975
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.15
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.8167
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.75
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8261
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 0.8727
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "wrong_arguments": 8,
+          "called_tool_when_not_needed": 7,
+          "stopped_after_2_steps": 7,
+          "stopped_after_0_steps": 7,
+          "missed_tool_call": 4,
+          "step1_wrong_arguments": 2,
+          "step0_wrong_tool": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.35,
+        "announced_without_call": 7
+      }
+    },
+    "sens_iter150_basic": {
+      "full": {
+        "n": 200,
+        "tool_selection_acc": 0.9889,
+        "argument_acc": 0.9748,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.9836,
+        "no_tool_recall": 0.9836,
+        "multistep_success": 0.3,
+        "task_success": 0.91,
+        "latency_median_s": 4.751,
+        "latency_p90_s": 5.604,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.3
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.96
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.95
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.9118
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8261
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 1.0
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "stopped_after_0_steps": 8,
+          "wrong_arguments": 2,
+          "stopped_after_2_steps": 2,
+          "missed_tool_call": 1,
+          "called_tool_when_not_needed": 1,
+          "stopped_after_1_steps": 1,
+          "step0_wrong_tool": 1,
+          "final_answer_wrong": 1,
+          "step0_wrong_arguments": 1
+        }
+      },
+      "unique": {
+        "n": 200,
+        "tool_selection_acc": 0.9889,
+        "argument_acc": 0.9748,
+        "schema_validity": 1.0,
+        "no_tool_precision": 0.9836,
+        "no_tool_recall": 0.9836,
+        "multistep_success": 0.3,
+        "task_success": 0.91,
+        "latency_median_s": 4.751,
+        "latency_p90_s": 5.604,
+        "harness_retries": 0,
+        "breakdown": {
+          "category=ambiguous": {
+            "n": 25,
+            "task_success": 1.0
+          },
+          "category=args": {
+            "n": 40,
+            "task_success": 1.0
+          },
+          "category=multistep": {
+            "n": 20,
+            "task_success": 0.3
+          },
+          "category=no_tool": {
+            "n": 30,
+            "task_success": 1.0
+          },
+          "category=recovery": {
+            "n": 25,
+            "task_success": 0.96
+          },
+          "category=single": {
+            "n": 60,
+            "task_success": 0.95
+          },
+          "split=iid_template": {
+            "n": 68,
+            "task_success": 0.9118
+          },
+          "split=ood": {
+            "n": 69,
+            "task_success": 0.8261
+          },
+          "split=test_pool": {
+            "n": 55,
+            "task_success": 1.0
+          },
+          "split=unseen_error": {
+            "n": 8,
+            "task_success": 1.0
+          }
+        },
+        "errors": {
+          "stopped_after_0_steps": 8,
+          "wrong_arguments": 2,
+          "stopped_after_2_steps": 2,
+          "missed_tool_call": 1,
+          "called_tool_when_not_needed": 1,
+          "stopped_after_1_steps": 1,
+          "step0_wrong_tool": 1,
+          "final_answer_wrong": 1,
+          "step0_wrong_arguments": 1
+        }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.45,
+        "announced_without_call": 0
+      }
+    }
+  },
+  "paired": {
+    "base_harness->lora200_harness": {
+      "b_only": 39,
+      "a_only": 4,
+      "p": 3.1081526685738936e-08,
+      "ci95": [
+        0.115,
+        0.235
+      ]
+    },
+    "base_fewshot->lora200_basic": {
+      "b_only": 24,
+      "a_only": 7,
+      "p": 0.003326892852783203,
+      "ci95": [
+        0.035,
+        0.14
+      ]
+    },
+    "base_harness->lora_harness": {
+      "b_only": 33,
+      "a_only": 6,
+      "p": 1.429926123819314e-05,
+      "ci95": [
+        0.075,
+        0.195
+      ]
+    },
+    "base_basic->lora_basic": {
+      "b_only": 33,
+      "a_only": 6,
+      "p": 1.429926123819314e-05,
+      "ci95": [
+        0.075,
+        0.195
+      ]
+    },
+    "base_fewshot->lora_basic": {
+      "b_only": 19,
+      "a_only": 10,
+      "p": 0.13604594767093658,
+      "ci95": [
+        -0.01,
+        0.095
+      ]
+    }
+  }
+}

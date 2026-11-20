@@ -1,0 +1,18 @@
+{
+  "selected_iter": 50,
+  "val_loss": 0.152,
+  "all_val_losses": {
+    "1": 2.781,
+    "50": 0.152,
+    "100": 0.43,
+    "150": 0.266,
+    "200": 0.422
+  },
+  "saved_iters": [
+    50,
+    100,
+    150,
+    200
+  ],
+  "rule": "lowest validation loss among saved checkpoints"
+}

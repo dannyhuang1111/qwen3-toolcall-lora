@@ -2,3 +2,4 @@
 __pycache__/
 .pytest_cache/
 adapters/*/0*_adapters.safetensors
+results/v2/fullval/data/

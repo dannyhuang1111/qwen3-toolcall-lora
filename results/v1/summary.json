@@ -112,6 +112,10 @@
           "schema_error": 2,
           "called_tool_when_not_needed": 2
         }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.7647,
+        "announced_without_call": 13
       }
     },
     "base_fewshot": {
@@ -222,6 +226,10 @@
           "step0_wrong_arguments": 4,
           "called_tool_when_not_needed": 2
         }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.7647,
+        "announced_without_call": 9
       }
     },
     "base_harness": {
@@ -332,6 +340,10 @@
           "step0_wrong_arguments": 4,
           "called_tool_when_not_needed": 2
         }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.7647,
+        "announced_without_call": 15
       }
     },
     "lora_basic": {
@@ -438,6 +450,10 @@
           "wrong_arguments": 2,
           "called_tool_when_not_needed": 1
         }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.7059,
+        "announced_without_call": 0
       }
     },
     "lora_harness": {
@@ -544,6 +560,10 @@
           "wrong_arguments": 2,
           "called_tool_when_not_needed": 1
         }
+      },
+      "extras": {
+        "multistep_answer_correct": 0.7059,
+        "announced_without_call": 0
       }
     }
   },

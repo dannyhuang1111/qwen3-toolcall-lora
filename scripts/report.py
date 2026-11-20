@@ -8,6 +8,7 @@ paired bootstrap CI on task success, on the unique set.
 
 import json
 import random
+import re
 import sys
 from math import comb
 from pathlib import Path
@@ -20,8 +21,10 @@ sys.path.insert(0, str(ROOT / "eval"))
 from harness import summarize  # noqa: E402
 
 RUNS = [("base_basic", "Base + basic prompt"), ("base_fewshot", "Base + few-shot"),
-        ("base_harness", "Base + schema harness"), ("lora_basic", "LoRA + basic prompt"),
-        ("lora_harness", "LoRA + schema harness")]
+        ("base_harness", "Base + schema harness"),
+        ("lora200_basic", "LoRA it200 + basic"), ("lora200_harness", "LoRA it200 + harness"),
+        ("lora_basic", "LoRA it50 + basic"), ("lora_harness", "LoRA it50 + harness"),
+        ("sens_iter150_basic", "LoRA it150 + basic (post-hoc)")]
 METRICS = [("task_success", "Task success"), ("tool_selection_acc", "Tool selection acc."),
            ("argument_acc", "Argument acc."), ("schema_validity", "Schema validity"),
            ("no_tool_precision", "No-tool precision"), ("no_tool_recall", "No-tool recall"),
@@ -37,6 +40,27 @@ def unique_ids():
             seen.add(k)
             keep.append(r["meta"]["id"])
     return keep
+
+
+ANNOUNCE = re.compile(r"\b(let me|i will|i'll|i am going to|i'm going to)\b", re.I)
+
+
+def extras(rows, test_meta):
+    """Post-hoc diagnostics: lenient multi-step success and announced-but-no-call."""
+    from harness import numbers_in
+    multi = [r for r in rows if r["category"] == "multistep"]
+    lenient = 0
+    for r in multi:
+        want = [float(k) for k in test_meta[r["id"]]["expect"]["answer_contains"]]
+        got = numbers_in(r["grade"].get("final", ""))
+        lenient += all(any(abs(g - w) <= max(0.011, abs(w) * 1e-3) for g in got) for w in want)
+    announced = 0
+    for r in rows:
+        t = r["trace"][-1]["raw"]
+        if "<tool_call>" not in t and ANNOUNCE.search(t) and r["category"] != "no_tool":
+            announced += 1
+    return {"multistep_answer_correct": round(lenient / len(multi), 4) if multi else None,
+            "announced_without_call": announced}
 
 
 def load(run):
@@ -69,6 +93,7 @@ def fmt(v, pct=True):
 def main():
     uids = unique_ids()
     data = {run: load(run) for run, _ in RUNS if (RES / run / "outputs.jsonl").exists()}
+    data = {run: d for run, d in data.items() if len(d) == 200}  # complete runs only
     out = {"n_full": 200, "n_unique": len(uids), "runs": {}}
     for run in data:
         full = list(data[run].values())
@@ -99,13 +124,30 @@ def main():
         cells = [fmt(out["runs"][r]["unique"]["breakdown"][cat_key]["task_success"]) for r, _ in RUNS if r in data]
         lines.append(f"| {cat_key} | {n} | " + " | ".join(cells) + " |")
 
+    test_meta = {json.loads(l)["meta"]["id"]: json.loads(l)["meta"] for l in open(TEST)}
+    lines += ["", "## Post-hoc diagnostics (unique prompts)", "",
+              "Multi-step answer correct: the final reply contains the right number, whether or not every "
+              "required tool was called (the strict metric also requires `calculate` for arithmetic, as the "
+              "system prompt instructs). Announced without call: the reply says \"let me / I'll …\" but emits "
+              "no tool call, on prompts where a tool or clarification was expected.", "",
+              "| Run | Multi-step success (strict) | Multi-step answer correct (lenient) | Announced without call |",
+              "|---|---|---|---|"]
+    for run, label in RUNS:
+        if run in data:
+            ex = extras([data[run][i] for i in uids if i in data[run]], test_meta)
+            out["runs"][run]["extras"] = ex
+            lines.append(f"| {label} | {fmt(out['runs'][run]['unique']['multistep_success'])} | "
+                         f"{fmt(ex['multistep_answer_correct'])} | {ex['announced_without_call']} |")
+
     lines += ["", "## Error types (unique prompts)", ""]
     for run, label in RUNS:
         if run in data:
             lines.append(f"- **{label}**: " + (", ".join(f"{k} {v}" for k, v in
                          out["runs"][run]["unique"]["errors"].items()) or "none"))
 
-    pairs = [("base_harness", "lora_harness", "Isolates fine-tuning (same harness)"),
+    pairs = [("base_harness", "lora200_harness", "Isolates fine-tuning (same harness), selected it200"),
+             ("base_fewshot", "lora200_basic", "Few-shot prompting vs fine-tuning, selected it200"),
+             ("base_harness", "lora_harness", "Isolates fine-tuning (same harness)"),
              ("base_basic", "lora_basic", "Same basic prompt"),
              ("base_fewshot", "lora_basic", "Few-shot prompting vs fine-tuning")]
     lines += ["", "## Paired comparison on task success (unique prompts)", "",

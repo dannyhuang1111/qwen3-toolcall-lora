@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
-WD="$PY scripts/watchdog.py --min-start-avail-gb 4.5 --min-avail-gb 1.0 --max-swap-growth-gb 2.0"
+WD="$PY scripts/watchdog.py --min-start-avail-gb ${MIN_START:-4.5} --min-avail-gb 1.0 --max-swap-growth-gb 2.0"
 V=results/v2
 ADAPTER=adapters/r8_l4_v2
 

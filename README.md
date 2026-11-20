@@ -2,32 +2,71 @@
 
 **Question:** can a LoRA adapter, trained on a 16 GB Apple M1 Pro laptop, make a 4-bit Qwen3-8B more reliable at tool calling, beyond what prompting and a validation harness achieve?
 
-**Answer on this benchmark: yes.** Under the same schema-validation harness, task success went from **73.8% to 94.5%** on 145 unique held-out test prompts. In the paired comparison the adapter fixed 30 prompts and broke none (exact McNemar p = 1.9e-9, paired-bootstrap 95% CI for the gain: +14.5 to +27.6 pp). The test set is synthetic and comes from the same generator family as the training data, so read [Limitations](#limitations) before reusing the number.
+**Short answer.** Under the same schema-validation harness, task success rose from **68.5% to 86.0%** on 200 unique held-out prompts. The adapter fixed 39 cases and broke 4 (exact McNemar p = 3.1e-8, paired-bootstrap 95% CI +11.5 to +23.5 pp). It also beats a three-example **few-shot prompt** (77.5% → 86.0%, p = 0.0033, CI +3.5 to +14.0 pp). Most of the gain is in **recovering after a tool error**, which went from 28% to 100%. That includes 8 tests with error types the model never saw in training (37.5% → 100%). Few-shot remains better at asking clarifying questions, and multi-step tasks improved only slightly.
+
+The reported adapter is training iteration 200. It was chosen by loss on the full validation set after an earlier, noisier selection rule had picked iteration 50 (see [How the checkpoint was chosen](#how-the-checkpoint-was-chosen)), and both are reported.
 
 | | Base + prompt | Base + few-shot | Base + harness | **LoRA + harness** |
 |---|---|---|---|---|
-| Task success | 73.8% | 77.2% | 73.8% | **94.5%** |
-| Tool selection accuracy | 85.9% | 89.1% | 84.4% | **99.2%** |
-| Argument accuracy | 77.3% | 82.7% | 77.3% | **98.2%** |
-| Schema validity | 98.4% | 100% | 100% | 100% |
-| No-tool precision / recall | 50.0% / 88.9% | 57.1% / 88.9% | 47.1% / 88.9% | **100% / 94.4%** |
-| Multi-step end-to-end success | 35.3% | 29.4% | 35.3% | **70.6%** |
-| Error recovery | 23.8% | 42.9% | 23.8% | **100%** ⚠ |
-| Median latency per decision | 4.84 s | 5.38 s | 4.70 s | 4.88 s |
+| Task success | 68.5% | 77.5% | 68.5% | **86.0%** |
+| Tool selection accuracy | 80.0% | 88.9% | 78.3% | **95.0%** |
+| Argument accuracy | 76.5% | 81.5% | 76.5% | **95.8%** |
+| Schema validity | 98.3% | 100% | 100% | 100% |
+| No-tool precision / recall | 70.5% / 70.5% | 78.9% / **91.8%** | 67.2% / 70.5% | **96.4%** / 88.5% |
+| Error recovery (25) | 28% | 40% | 28% | **100%** |
+| ↳ error types unseen in training (8) | 37.5% | 37.5% | 37.5% | **100%** |
+| Ask when an argument is missing (25) | 28% | **84%** | 28% | 72% |
+| Single tool selection (60) | 85.0% | 90.0% | 85.0% | **91.7%** |
+| Argument generation (40) | 97.5% | 97.5% | 97.5% | **100%** |
+| No tool needed (30) | 100% | 96.7% | 100% | 100% |
+| Multi-step, strict (20) | 15% | 10% | 15% | **20%** |
+| Multi-step, final answer correct (20) | 45% | **60%** | 45% | 55% |
+| Median latency per decision | 4.80 s | 5.31 s | 4.70 s | 4.67 s |
 
-All numbers use the 145 unique test prompts. [results/summary.md](results/summary.md) also has the full 200-case numbers, the per-category breakdown and all five runs, including LoRA + plain prompt, which scores the same as LoRA + harness.
+LoRA + plain prompt scores identically to LoRA + harness on every metric. The full tables, error types and paired tests (including the iteration-50 and iteration-150 adapters) are in [results/v2/summary.md](results/v2/summary.md).
 
-## What the base model gets wrong, and what fine-tuning fixed
+## What the numbers say
 
-The base model rarely emits malformed calls (98.4% schema-valid with no harness). Its failures are about deciding what to do:
+**The base model's failures are decisions, not syntax.** Its tool calls are 98.3% schema-valid without any harness, so the validation harness triggered only 4 retries in 200 cases and changed nothing. The failures that matter are elsewhere: it announces "let me retry" without emitting a call, it invents a location instead of asking, and it does arithmetic in its head instead of calling `calculate`. Because the harness cannot repair any of these, the base-harness → LoRA-harness comparison isolates the effect of fine-tuning.
 
-- **Error recovery (16 of 38 failures).** After a tool returns `rate_limited`, it writes "Let me try again…" but emits no call.
-- **Stopping early in multi-step tasks (7).** It reads the file, then answers without calling `calculate`.
-- **Guessing missing arguments (2 of 6 ambiguous prompts).** Asked to "find NLP jobs" with no location, it invents one and calls the tool.
+**What fine-tuning fixed.** Of the 39 cases it fixed, 18 are error recovery, 11 are clarifying questions and 6 are single tool calls.
+- **Error recovery: 28% → 100%.** This includes `timeout` and `permission_denied`, which never appear in training. The model learned the policy (retry a transient error, ask the user about a missing or forbidden file), not just the four trained error strings. Only 8 unseen-error cases were tested, so treat that as a strong signal rather than a precise rate.
+- **"Announced but no call" replies dropped from 24 to 4.**
+- **Better judgement about when not to call.** When the adapter answers without a tool, it is right 96% of the time; the base model is right 67% of the time, because it often skips a call it needed.
 
-A validation harness cannot repair any of these: every output is syntactically valid, so nothing gets rejected. That is why *Base + harness* equals *Base + prompt*, and why the base-harness → LoRA-harness comparison isolates the effect of fine-tuning. Few-shot examples recover part of the error-recovery gap (+19 pp) but make multi-step slightly worse.
+**Where it did not help, or hurt.** These are the 4 cases it broke, plus the categories where it fell short.
+- **Asking for missing arguments: 72%, below few-shot's 84%.** One worked example in the prompt ("Find me a job." → ask which role and city) teaches the base model to ask about as well as fine-tuning does.
+- **Two single-tool regressions.** Both say "I'll check the contents of the file…" and emit no call.
+- **Multi-step tasks barely moved** (15% → 20% strict; fixed 3, broke 2). On the lenient measure, where only the final number has to be right, the adapter (55%) sits between the base model (45%) and few-shot (60%). The strict metric also requires `calculate` for arithmetic, as the system prompt instructs. Both models often skip that step and compute in their reply, so most strict failures are policy violations, not planning failures.
+- **One repetition loop.** Asked about RAM vs storage, the adapter starts "RAM: RAM: RAM: …"; the base model had no such loops. A likely cause is in the data: during the data fix, concept answers were rewritten into an `X: definition` format, and that is exactly the pattern that loops. The iteration-50 adapter looped on a different prompt (`a. a. a. …`).
 
-**A regression the adapter introduced.** In one multi-step scenario ("Read `~/Desktop/ideas.txt`, add up the three amounts…") the LoRA model called `read_file` on `~/Desktop/amounts.txt`, a path the user never mentioned. The base model also failed that prompt, but by stopping early, not by inventing a path. Silently reading the wrong file is a worse failure mode than declining to act, and it looks like the adapter memorised the phrase "the three amounts" from the training template. The harness cannot catch it either, because the call is schema-valid.
+## How the checkpoint was chosen
+
+The pipeline saved checkpoints every 50 iterations. Before any testing, it selected the one with the lowest validation loss measured on **10 validation batches**: iteration 50. Its test result (82.0%) had visible problems: single-tool selection regressed to 81.7% and "announced but no call" stayed at 7. A post-hoc run of iteration 150 scored 91.0%. Picking iteration 150 at that point would have meant choosing the model on the test set, so instead every checkpoint was re-scored on the **full 100-row validation set**, without touching test data:
+
+| Iteration | Val loss, 10 batches (original rule) | Val loss, full set (final rule) | Test task success |
+|---|---|---|---|
+| 50 | **0.152** | 0.302 | 82.0% |
+| 100 | 0.430 | 0.206 | not run |
+| 150 | 0.266 | 0.215 | 91.0% (post hoc, seen before selection) |
+| 200 | 0.422 | **0.173** | **86.0%** (not seen before selection) |
+
+On the full set, iteration 50 has the *worst* loss of the four, so the 10-batch estimate was too noisy to rank checkpoints. The final rule selects iteration 200, whose test results had not been looked at. One caveat stands: the rule was changed after other test results were seen, so this is not a fully pre-registered result. Iteration 150's higher score is not used as the headline, because it was chosen after it had been tested. A clean result would need a larger validation set and a selection rule fixed in advance.
+
+## Two rounds, and why the first one was too optimistic
+
+The first round (v1, kept in [results/v1/](results/v1/)) reported **73.8% → 94.5%**. Building v2 showed that this overstated the effect:
+
+| Problem in v1 | Effect | Fix in v2 |
+|---|---|---|
+| Test set had only 145 unique prompts out of 200; only 6 distinct "ask" prompts and 8 distinct "no tool" prompts | A few prompts dominated whole categories; base "ask" looked like 68% when it is 28% | 200 unique prompts, rejection-sampled against the training set |
+| Every recovery test used one of the four error types seen in training | 100% recovery measured memorisation as much as skill | 8 tests with error types absent from training |
+| Training set had 52 "no tool" and 83 "ask" rows (150 and 100 planned) | Under-represented the behaviours being tested | Generators expanded; exact plan mix, 1,000 unique rows |
+| Multi-step grader rejected one valid strategy (one whole-year query instead of two per-quarter queries) | Penalised reasonable behaviour | Grader accepts it explicitly (tested in `tests/`) |
+| Data had label errors (intern role with `job_type=contract`; Chinese questions answered in English) | Noisy targets | Fixed after a 100-row read-through ([data/review_log_round1.csv](data/review_log_round1.csv)) |
+| No comparison against few-shot | The headline omitted the strongest cheap baseline | Few-shot vs LoRA paired test reported |
+
+The v1 adapter also hallucinated a file path, reading `~/Desktop/amounts.txt` when asked for `ideas.txt`. It had memorised "the three amounts" from a training template. v2 diversifies that template's phrasing.
 
 ## Setup
 
@@ -36,65 +75,73 @@ A validation harness cannot repair any of these: every output is syntactically v
 | Hardware | MacBook Pro, Apple M1 Pro, 16 GB unified memory, on AC power |
 | Model | `mlx-community/Qwen3-8B-4bit`, thinking disabled (`enable_thinking=False`) |
 | Framework | MLX-LM 0.32.2, MLX 0.32.4, Python 3.12 |
-| Method | LoRA on the 4-bit base (QLoRA-style), rank 8, scale 20, dropout 0, last 4 layers, 2.4 M trainable params (0.03%) |
-| Training | batch 1, lr 1e-4 (Adam), max sequence length 1024, loss on the final assistant turn only (`--mask-prompt`), gradient checkpointing, seed 0 |
-| Checkpoint | iteration 100 (lowest validation loss; see below) |
+| Method | LoRA on the 4-bit base (QLoRA-style): rank 8, scale 20, dropout 0, last 4 layers, 2.4 M trainable params (0.03%) |
+| Training | 200 iterations, batch 1, lr 1e-4 (Adam), max sequence length 1024, loss on the final assistant turn only (`--mask-prompt`), gradient checkpointing, seed 0, ~22 min |
+| Checkpoint | iteration 200: lowest loss on the full validation set ([adapters/r8_l4_v2_iter200/checkpoint.json](adapters/r8_l4_v2_iter200/checkpoint.json)); see above |
 | Adapter size | 9.3 MB |
 | Decoding | greedy, max 256 new tokens, identical system prompt and tool schemas in every run |
 
 ### Tools
 
-Five tools defined once in [scripts/tools.py](scripts/tools.py), used byte-for-byte in training and evaluation: `search_web`, `read_file`, `search_jobs`, `query_database` (four tables with whitelisted filter columns), `calculate` (evaluated by an AST-based safe evaluator, never `eval`). "No tool" is not a sixth function. It is the absence of a `<tool_call>`, which is how Qwen3's native format expresses it.
+Five tools are defined once in [scripts/tools.py](scripts/tools.py) and used byte-for-byte in training and evaluation: `search_web`, `read_file`, `search_jobs`, `query_database` (four tables with whitelisted filter columns) and `calculate` (evaluated by an AST-based safe evaluator, never `eval`). "No tool" is not a sixth function. It is the absence of a `<tool_call>`, which is how Qwen3's native format expresses it.
 
-### Data
+### Data (v2)
 
 Generated by [scripts/make_data.py](scripts/make_data.py) from templates and entity pools, serialised with Qwen3's own chat template (`tools` / `tool_calls` fields, native `<tool_call>` format).
 
-| Category | Train | Test (unique / total) |
+| Category | Train | Test |
 |---|---:|---:|
-| Single tool selection | 350 | 57 / 60 |
-| Argument generation | 250 | 36 / 40 |
-| No tool needed | 52 (150 planned) | 8 / 30 |
-| Missing or ambiguous argument → ask | 83 (100 planned) | 6 / 25 |
-| Tool error → recover | 100 | 21 / 25 |
-| Multi-step (per decision point) | 50 | 17 / 20 |
-| **Total** | **885** (after removing exact duplicates; 1,000 planned) | **145 / 200** |
+| Single tool selection | 350 | 60 |
+| Argument generation | 250 | 40 |
+| No tool needed | 150 | 30 |
+| Missing or ambiguous argument → ask | 100 | 25 |
+| Tool error → recover | 100 | 25 (8 with unseen error types) |
+| Multi-step (training: one row per decision point) | 50 | 20 end to end |
+| **Total** | **1,000 unique** | **200 unique** |
 
-The no-tool and ambiguous generators ran out of distinct combinations, so those categories are under-filled. That is the main gap to close before scaling the dataset.
+Leakage controls:
+- Test cases draw cities, job titles, file paths, search topics and number ranges from a pool disjoint from training.
+- No test user message appears in training (enforced by rejection sampling and checked in `tests/`).
+- About half the tool-calling tests use phrasings that never occur in training.
 
-Leakage controls: test cases use a disjoint entity pool (cities, job titles, file paths, search topics, number ranges), no test user message appears in training, and about half of the test set uses phrasings that never appear in training (`split=ood`: 93.1% vs 96.5% for the LoRA model, 71.3% vs 77.6% for the base model). Multi-step tests run end to end against deterministic mock tools. They count as successful only if every call has the right arguments and the final answer contains the correct number.
+Multi-step tests run end to end against deterministic mock tools.
+
+Data review: two 100-row read-throughs by Claude, not by a human ([round 1](data/review_log_round1.csv), [round 2](data/review_log_round2.csv)). Round 1 found 8 label or language errors; the generator was fixed and the data regenerated. In round 2 every tool label was correct, but 8 rows had templated free-text replies (for example, the same one-sentence description reused across topics). These replies are not graded, and they may explain some of the free-text side effects above.
 
 ### Grading
 
-Every metric is computed by [eval/harness.py](eval/harness.py) from raw outputs, which are saved in `results/<run>/outputs.jsonl`. Arguments are checked per field: normalised string equality, required keywords, numeric equivalence for expressions (`240*0.15` and `0.15*240` both pass), and filter dictionaries. Unit tests in [tests/test_grading.py](tests/test_grading.py) check that every reference answer scores as correct and that the calculator rejects code.
+Every metric is computed by [eval/harness.py](eval/harness.py) from raw outputs saved in `results/v2/<run>/outputs.jsonl`. Arguments are checked field by field: normalised string equality, required keywords, numeric equivalence for expressions (`240*0.15` and `0.15*240` both pass) and filter dictionaries. Eight unit tests in [tests/test_grading.py](tests/test_grading.py) cover the parser, the safe calculator, every reference answer scoring as correct, the multi-step alternative path, and test-set uniqueness and disjointness.
 
 ## Running on 16 GB without hurting the machine
 
-Every training and evaluation process ran under [scripts/watchdog.py](scripts/watchdog.py), which refuses to start on battery or with too little free RAM, kills the job if available RAM drops below 1 GB, if swap grows by more than 2 GB, or if the process tree exceeds 12 GB, and pauses the job when macOS reports CPU speed limiting. It logs a memory sample every 3 s (`results/*/mem.csv`).
+Every training and evaluation process ran under [scripts/watchdog.py](scripts/watchdog.py), which:
+- refuses to start on battery or with too little free RAM;
+- kills the job if available RAM drops below 1 GB, swap grows by more than 2 GB, or the process tree exceeds 12 GB;
+- pauses the job when macOS reports CPU speed limiting.
 
-| Run | Wall time | Min. available RAM | Max. swap growth | CPU throttling |
-|---|---|---|---|---|
-| Training | 25.5 min (stopped, see below) | 1.17 GB | 2.04 GB | none |
-| Evaluation, base | ~19 min / 200 cases | 1.36 GB | 0.79 GB | none |
-| Evaluation, LoRA + harness | ~19 min / 200 cases | 1.30 GB | 1.04 GB | none |
+It logs a memory sample every 3 s (`results/*/*/mem.csv`). Across both rounds, macOS never reported CPU throttling and no run was paused. The watchdog did stop jobs four times, every time before the machine came under real pressure:
 
-MLX peak memory during inference was 4.97 GB.
+| When | Trigger | Outcome |
+|---|---|---|
+| v1 first smoke test | swap +3.1 GB in 9 s while loading the model (only 2.9 GB RAM free) | User closed apps, rerun succeeded |
+| v1 training, iteration 150 | swap +2.04 GB at a validation pass | Iteration-100 checkpoint (lowest validation loss) used |
+| v2 first start | swap +2.15 GB while loading the model (4.3 GB free) | Restarted with more free RAM |
+| v2 base-harness evaluation | available RAM 0.09 GB: a separate Ollama server loaded a 5 GB model mid-run | Ollama stopped, evaluation resumed from the saved case |
 
-**The watchdog stopped training once.** Training was planned for 300 iterations. At the iteration-150 validation pass, swap growth reached 2.04 GB and the watchdog terminated the job. Validation loss was 2.366 → 0.357 → **0.092** → 0.235 at iterations 1 / 50 / 100 / 150, so iteration 100 is the checkpoint early stopping would pick anyway, and all LoRA results use it ([adapters/r8_l4_300/NOTE.md](adapters/r8_l4_300/NOTE.md)). Another 150 iterations would most likely have overfit further.
+MLX peak memory: 4.97 GB during inference. During v2 training, available RAM bottomed out at 1.17 GB.
 
 Two findings that change the original plan:
-
-- **Sequence length 256 is not viable.** The five tool schemas, as Qwen3's template injects them, take about 700 tokens before the user even speaks. MLX-LM truncates from the end, so at 256 tokens every training target is cut off. 1024 was needed; one 1,026-token multi-step example lost its last 2 tokens.
-- **MLX-LM's default learning rate is 1e-5**, not the 1e-4 in the plan, and LoRA rank is set through a YAML config ([configs/lora_r8.yaml](configs/lora_r8.yaml)), not a `--rank` flag.
+- **Sequence length 256 is not viable.** Qwen3's template injects the five tool schemas as about 700 tokens before the user speaks. MLX-LM truncates from the end, so at 256 tokens every training target would be cut off. v2 uses 1024 and drops any longer row instead of truncating it.
+- **MLX-LM's default learning rate is 1e-5**, not the plan's 1e-4. LoRA rank is set through a YAML config ([configs/lora_r8.yaml](configs/lora_r8.yaml)), not a `--rank` flag.
 
 ## Limitations
 
-- **Synthetic, same-family test set.** Train and test both come from one generator. Entities and half the phrasings are held out, but the task structure is shared. This is not a substitute for an external benchmark such as BFCL, and the 94.5% should not be compared with leaderboard numbers.
-- **Error recovery at 100% is in-distribution.** The four error types in the test set (rate limit, file not found, invalid expression symbol, unknown column) are the same four the model was trained on, with different entities. The result shows the model learned these recoveries, not that it recovers from arbitrary errors.
-- **Small categories.** Only 6 unique ambiguous prompts and 8 unique no-tool prompts. The generator repeated these in the test set, which is why the headline numbers use the deduplicated 145.
-- **The multi-step grader is strict.** For "compare Q1 and Q2 sales", both models sometimes query the whole year in one call. That is a reasonable strategy, but it is scored as wrong because the reference expects one query per quarter. This affects 4 of the base model's 11 multi-step failures and 2 of the LoRA's 5. In two other LoRA failures the query used an unsupported `{"in": [1, 2]}` filter and dropped the region, which are genuine errors.
-- **One seed, one configuration, 4 LoRA layers.** No sweep over rank, layers or data size, so the result says nothing about the best configuration.
-- **No human review of the training data yet.** Labels are deterministic template outputs and every target passes schema validation, but [data/review_sample.md](data/review_sample.md) (100 random rows) still needs a human read-through.
+- **Synthetic, same-family test set.** Train and test come from one generator. Entities and many phrasings are held out, but the task structure is shared. This is not a substitute for an external benchmark such as BFCL, and the numbers should not be compared with leaderboard results.
+- **Small sub-categories.** 8 unseen-error cases and 20 multi-step cases. Per-category rates move about 4–5 pp per case.
+- **One seed and one configuration** (rank 8, 4 layers, lr 1e-4, 200 iterations). No sweep, so nothing here says what the best configuration is. Validation loss was still falling at iteration 200, so longer training might help.
+- **Checkpoint selection was revised after seeing test results** (see above). The reported checkpoint's own test results were not seen before it was selected.
+- **No human review.** The read-throughs were done by Claude.
+- **Strict multi-step grading** requires `calculate` for all arithmetic, per the system prompt. The lenient "final answer correct" column shows how much of the gap is policy rather than planning.
 
 ## Reproduce
 
@@ -103,27 +150,28 @@ uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install 'mlx-lm[train]' jsonschema psutil pytest
 python -m pytest -q tests
 python scripts/make_data.py --out data   # seed 7, deterministic
-./scripts/run_all.sh                     # 3 base evals → training → 2 LoRA evals, all under the watchdog
-python scripts/report.py                 # writes results/summary.md
+./scripts/run_all.sh                     # 3 base evals → training → 2 LoRA evals → report
+# final checkpoint selection on the full validation set: see results/v2/fullval/
 ```
 
 Use the adapter:
 
 ```python
 from mlx_lm import load, generate
-model, tok = load("mlx-community/Qwen3-8B-4bit", adapter_path="adapters/r8_l4_300")
+model, tok = load("mlx-community/Qwen3-8B-4bit", adapter_path="adapters/r8_l4_v2_iter200")
 ```
 
 ## Layout
 
 ```
-scripts/tools.py        tool schemas, system prompt, validator, safe calculator, argument checker
-scripts/make_data.py    template data generator with leakage controls
-scripts/watchdog.py     hardware guard used for every run
-scripts/run_all.sh      full experiment pipeline (resumable)
-scripts/report.py       summary tables, McNemar test, bootstrap CI
-eval/harness.py         evaluation under basic / few-shot / harness conditions
-data/                   train 885 · valid 100 · test 200 (145 unique)
-adapters/r8_l4_300/     LoRA adapter (iteration 100)
-results/                raw outputs, metrics, memory logs per run, summary.md
+scripts/tools.py            tool schemas, system prompt, validator, safe calculator, argument checker
+scripts/make_data.py        template data generator with leakage controls
+scripts/watchdog.py         hardware guard used for every run
+scripts/run_all.sh          full experiment pipeline (resumable)
+scripts/pick_checkpoint.py  best-validation checkpoint selection
+scripts/report.py           summary tables, McNemar test, bootstrap CI, post-hoc diagnostics
+eval/harness.py             evaluation under basic / few-shot / harness conditions
+data/                       v2: train 1,000 · valid 100 · test 200 (all unique); data/v1/ first round
+adapters/r8_l4_v2_iter200/  reported v2 adapter; r8_l4_v2_iter{50,100,150}/ other checkpoints; r8_l4_300/ v1
+results/v2/, results/v1/    raw outputs, metrics, memory logs, summary.md per round
 ```

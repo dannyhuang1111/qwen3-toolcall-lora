@@ -26,6 +26,18 @@ Test set (v1): 200 cases, **145 unique prompts** (primary numbers below use the 
 | split=iid_template | 58 | 77.6% | 81.0% | 77.6% | 96.5% | 96.5% |
 | split=ood | 87 | 71.3% | 74.7% | 71.3% | 93.1% | 93.1% |
 
+## Post-hoc diagnostics (unique prompts)
+
+Multi-step answer correct: the final reply contains the right number, whether or not every required tool was called (the strict metric also requires `calculate` for arithmetic, as the system prompt instructs). Announced without call: the reply says "let me / I'll …" but emits no tool call, on prompts where a tool or clarification was expected.
+
+| Run | Multi-step success (strict) | Multi-step answer correct (lenient) | Announced without call |
+|---|---|---|---|
+| Base + basic prompt | 35.3% | 76.5% | 13 |
+| Base + few-shot | 29.4% | 76.5% | 9 |
+| Base + schema harness | 35.3% | 76.5% | 15 |
+| LoRA + basic prompt | 70.6% | 70.6% | 0 |
+| LoRA + schema harness | 70.6% | 70.6% | 0 |
+
 ## Error types (unique prompts)
 
 - **Base + basic prompt**: missed_tool_call 16, wrong_arguments 7, stopped_after_1_steps 7, step0_wrong_arguments 4, schema_error 2, called_tool_when_not_needed 2

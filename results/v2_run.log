@@ -1,0 +1,392 @@
+== eval base_basic (basic) 22:37:05
+[v2/base_basic] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 5991.86it/s]
+  1/200 single-000 ok=True peak=4.96GB
+  11/200 single-010 ok=True peak=4.97GB
+  21/200 single-020 ok=True peak=4.97GB
+  31/200 single-030 ok=True peak=4.97GB
+  41/200 single-040 ok=True peak=4.97GB
+  51/200 single-050 ok=True peak=4.97GB
+  61/200 args-000 ok=True peak=4.97GB
+  71/200 args-010 ok=True peak=4.97GB
+  81/200 args-020 ok=True peak=4.97GB
+  91/200 args-030 ok=True peak=4.97GB
+  101/200 no_tool-000 ok=True peak=4.97GB
+  111/200 no_tool-010 ok=True peak=4.97GB
+  121/200 no_tool-020 ok=True peak=4.97GB
+  131/200 ambiguous-000 ok=True peak=4.97GB
+  141/200 ambiguous-010 ok=False peak=4.97GB
+  151/200 ambiguous-020 ok=False peak=4.97GB
+  161/200 recovery-005 ok=False peak=5.01GB
+  171/200 recovery-015 ok=False peak=5.01GB
+  181/200 multistep-000 ok=False peak=5.02GB
+  191/200 multistep-010 ok=False peak=5.02GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.8,
+  "argument_acc": 0.7647,
+  "schema_validity": 0.9833,
+  "no_tool_precision": 0.7049,
+  "no_tool_recall": 0.7049,
+  "multistep_success": 0.15,
+  "task_success": 0.685,
+  "latency_median_s": 4.799,
+  "latency_p90_s": 5.963,
+  "harness_retries": 0,
+  "errors": {
+    "called_tool_when_not_needed": 18,
+    "missed_tool_call": 18,
+    "wrong_arguments": 7,
+    "stopped_after_2_steps": 7,
+    "stopped_after_0_steps": 6,
+    "schema_error": 3,
+    "stopped_after_1_steps": 2,
+    "step0_wrong_tool": 1,
+    "step1_wrong_arguments": 1
+  },
+  "run": "v2/base_basic",
+  "condition": "basic",
+  "adapter": null,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.02
+}
+[watchdog] done status=ok rc=0 wall=1147s peak_rss=0.63GB min_avail=1.47GB paused=0s
+== eval base_fewshot (fewshot) 22:56:12
+[v2/base_fewshot] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2354.15it/s]
+  1/200 single-000 ok=True peak=5.02GB
+  11/200 single-010 ok=True peak=5.02GB
+  21/200 single-020 ok=True peak=5.02GB
+  31/200 single-030 ok=True peak=5.02GB
+  41/200 single-040 ok=True peak=5.02GB
+  51/200 single-050 ok=True peak=5.02GB
+  61/200 args-000 ok=True peak=5.02GB
+  71/200 args-010 ok=True peak=5.02GB
+  81/200 args-020 ok=True peak=5.02GB
+  91/200 args-030 ok=True peak=5.02GB
+  101/200 no_tool-000 ok=True peak=5.02GB
+  111/200 no_tool-010 ok=True peak=5.02GB
+  121/200 no_tool-020 ok=True peak=5.02GB
+  131/200 ambiguous-000 ok=True peak=5.02GB
+  141/200 ambiguous-010 ok=True peak=5.02GB
+  151/200 ambiguous-020 ok=True peak=5.02GB
+  161/200 recovery-005 ok=False peak=5.02GB
+  171/200 recovery-015 ok=True peak=5.02GB
+  181/200 multistep-000 ok=False peak=5.09GB
+  191/200 multistep-010 ok=False peak=5.09GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.8889,
+  "argument_acc": 0.8151,
+  "schema_validity": 1.0,
+  "no_tool_precision": 0.7887,
+  "no_tool_recall": 0.918,
+  "multistep_success": 0.1,
+  "task_success": 0.775,
+  "latency_median_s": 5.307,
+  "latency_p90_s": 6.592,
+  "harness_retries": 0,
+  "errors": {
+    "missed_tool_call": 15,
+    "wrong_arguments": 7,
+    "stopped_after_2_steps": 6,
+    "called_tool_when_not_needed": 5,
+    "stopped_after_1_steps": 5,
+    "stopped_after_0_steps": 5,
+    "step0_wrong_tool": 1,
+    "step1_wrong_arguments": 1
+  },
+  "run": "v2/base_fewshot",
+  "condition": "fewshot",
+  "adapter": null,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.09
+}
+[watchdog] done status=ok rc=0 wall=1281s peak_rss=1.63GB min_avail=1.39GB paused=0s
+== eval base_harness (harness) 23:17:33
+[v2/base_harness] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3500.76it/s]
+  1/200 single-000 ok=True peak=4.96GB
+  11/200 single-010 ok=True peak=5.01GB
+  21/200 single-020 ok=True peak=5.01GB
+  31/200 single-030 ok=True peak=5.01GB
+  41/200 single-040 ok=True peak=5.01GB
+  51/200 single-050 ok=True peak=5.01GB
+  61/200 args-000 ok=True peak=5.01GB
+  71/200 args-010 ok=True peak=5.01GB
+  81/200 args-020 ok=True peak=5.01GB
+  91/200 args-030 ok=True peak=5.01GB
+  101/200 no_tool-000 ok=True peak=5.01GB
+  111/200 no_tool-010 ok=True peak=5.01GB
+  121/200 no_tool-020 ok=True peak=5.01GB
+  131/200 ambiguous-000 ok=True peak=5.01GB
+  141/200 ambiguous-010 ok=False peak=5.01GB
+  151/200 ambiguous-020 ok=False peak=5.01GB
+  161/200 recovery-005 ok=False peak=5.01GB
+
+[watchdog] STOP: available RAM 0.09 GB < 1.0
+[watchdog] done status=available RAM 0.09 GB < 1.0 rc=0 wall=823s peak_rss=1.33GB min_avail=0.09GB paused=0s
+== base_basic already complete
+== base_fewshot already complete
+== eval base_harness (harness) 23:36:57
+[v2/base_harness] 166 done, 34 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1925.07it/s]
+  1/34 recovery-011 ok=False peak=5.00GB
+  11/34 recovery-021 ok=False peak=5.01GB
+  21/34 multistep-006 ok=False peak=5.02GB
+  31/34 multistep-016 ok=False peak=5.02GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.7833,
+  "argument_acc": 0.7647,
+  "schema_validity": 1.0,
+  "no_tool_precision": 0.6719,
+  "no_tool_recall": 0.7049,
+  "multistep_success": 0.15,
+  "task_success": 0.685,
+  "latency_median_s": 4.703,
+  "latency_p90_s": 5.925,
+  "harness_retries": 4,
+  "errors": {
+    "missed_tool_call": 21,
+    "called_tool_when_not_needed": 18,
+    "wrong_arguments": 7,
+    "stopped_after_2_steps": 7,
+    "stopped_after_0_steps": 6,
+    "stopped_after_1_steps": 2,
+    "step0_wrong_tool": 1,
+    "step1_wrong_arguments": 1
+  },
+  "run": "v2/base_harness",
+  "condition": "harness",
+  "adapter": null,
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.02
+}
+[watchdog] done status=ok rc=0 wall=324s peak_rss=1.37GB min_avail=1.68GB paused=0s
+== train 23:42:21
+Loading configuration file configs/lora_r8.yaml
+Loading pretrained model
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3883.22it/s]
+Loading datasets
+Training
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen3-8B-4bit[0m                                                                       [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 4 layers · rank 8[0m                                                                          [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m./data[0m                                                                                            [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 1.0e-04[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 200[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m1,024[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.030% (2.425M/8190.735M)
+  [1miter   train_loss     tok/s     tokens[0m
+[WARNING] Some sequences are longer than 1024 tokens. The longest sentence 1027 will be truncated to 1024. Consider pre-splitting your data to save memory.
+  [38;5;244m   1[0m    [1;35mval[0m [1m2.781[0m    [38;5;244m45.36s[0m
+  [38;5;244m  10[0m    [1;32m0.920 ▼[0m    [1m    7[0m    [38;5;244m  0.4k[0m
+  [38;5;244m  20[0m    [1;32m0.049 ▼[0m    [1m    7[0m    [38;5;244m  0.8k[0m
+  [38;5;244m  30[0m    [1;33m0.646 ▲[0m    [1m    6[0m    [38;5;244m  1.1k[0m
+  [38;5;244m  40[0m    [1;32m0.373 ▼[0m    [1m    6[0m    [38;5;244m  1.5k[0m
+  [38;5;244m  50[0m    [1;35mval[0m [1m0.152[0m    [38;5;244m42.15s[0m
+  [38;5;244m  50[0m    [1;33m0.473 ▲[0m    [1m    7[0m    [38;5;244m  1.8k[0m
+  [1;32msave[0m  [38;5;244m0000050_adapters.safetensors[0m
+  [38;5;244m  60[0m    [1;32m0.415 ▼[0m    [1m    7[0m    [38;5;244m  2.2k[0m
+  [38;5;244m  70[0m    [1;32m0.278 ▼[0m    [1m    6[0m    [38;5;244m  2.6k[0m
+[WARNING] Some sequences are longer than 1024 tokens. The longest sentence 1025 will be truncated to 1024. Consider pre-splitting your data to save memory.
+  [38;5;244m  80[0m    [1;33m0.324 ▲[0m    [1m    7[0m    [38;5;244m  3.0k[0m
+  [38;5;244m  90[0m    [1;33m0.790 ▲[0m    [1m    6[0m    [38;5;244m  3.3k[0m
+  [38;5;244m 100[0m    [1;35mval[0m [1m0.430[0m    [38;5;244m41.16s[0m
+  [38;5;244m 100[0m    [1;32m0.565 ▼[0m    [1m    6[0m    [38;5;244m  3.6k[0m
+  [1;32msave[0m  [38;5;244m0000100_adapters.safetensors[0m
+  [38;5;244m 110[0m    [1;32m0.294 ▼[0m    [1m    7[0m    [38;5;244m  4.0k[0m
+  [38;5;244m 120[0m    [1;33m0.439 ▲[0m    [1m    5[0m    [38;5;244m  4.3k[0m
+  [38;5;244m 130[0m    [1;32m0.317 ▼[0m    [1m    6[0m    [38;5;244m  4.6k[0m
+  [38;5;244m 140[0m    [1;32m0.113 ▼[0m    [1m    7[0m    [38;5;244m  5.0k[0m
+  [38;5;244m 150[0m    [1;35mval[0m [1m0.266[0m    [38;5;244m42.85s[0m
+  [38;5;244m 150[0m    [1;33m0.281 ▲[0m    [1m    6[0m    [38;5;244m  5.3k[0m
+  [1;32msave[0m  [38;5;244m0000150_adapters.safetensors[0m
+  [38;5;244m 160[0m    [1;32m0.194 ▼[0m    [1m    5[0m    [38;5;244m  5.7k[0m
+  [38;5;244m 170[0m    [1;33m0.294 ▲[0m    [1m    7[0m    [38;5;244m  6.0k[0m
+[WARNING] Some sequences are longer than 1024 tokens. The longest sentence 1027 will be truncated to 1024. Consider pre-splitting your data to save memory.
+  [38;5;244m 180[0m    [1;32m0.067 ▼[0m    [1m    6[0m    [38;5;244m  6.4k[0m
+  [38;5;244m 190[0m    [1;33m0.133 ▲[0m    [1m    6[0m    [38;5;244m  6.8k[0m
+  [38;5;244m 200[0m    [1;35mval[0m [1m0.422[0m    [38;5;244m41.38s[0m
+  [38;5;244m 200[0m    [1;32m0.079 ▼[0m    [1m    6[0m    [38;5;244m  7.1k[0m
+  [1;32msave[0m  [38;5;244m0000200_adapters.safetensors[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m  200[0m[38;5;244m/200[0m
+[watchdog] done status=ok rc=0 wall=1334s peak_rss=1.47GB min_avail=1.17GB paused=0s
+{"selected_iter": 50, "val_loss": 0.152, "all_val_losses": {"1": 2.781, "50": 0.152, "100": 0.43, "150": 0.266, "200": 0.422}, "saved_iters": [50, 100, 150, 200], "rule": "lowest validation loss among saved checkpoints"}
+== eval lora_basic (basic) 00:04:36
+[v2/lora_basic] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4784.38it/s]
+  1/200 single-000 ok=True peak=5.29GB
+  11/200 single-010 ok=True peak=5.36GB
+  21/200 single-020 ok=True peak=5.36GB
+  31/200 single-030 ok=True peak=5.37GB
+  41/200 single-040 ok=True peak=5.37GB
+  51/200 single-050 ok=True peak=5.37GB
+  61/200 args-000 ok=True peak=5.37GB
+  71/200 args-010 ok=True peak=5.37GB
+  81/200 args-020 ok=True peak=5.37GB
+  91/200 args-030 ok=True peak=5.37GB
+  101/200 no_tool-000 ok=True peak=5.37GB
+  111/200 no_tool-010 ok=True peak=5.37GB
+  121/200 no_tool-020 ok=True peak=5.37GB
+  131/200 ambiguous-000 ok=True peak=5.37GB
+  141/200 ambiguous-010 ok=False peak=5.37GB
+  151/200 ambiguous-020 ok=True peak=5.37GB
+  161/200 recovery-005 ok=True peak=5.45GB
+  171/200 recovery-015 ok=True peak=5.45GB
+  181/200 multistep-000 ok=False peak=5.45GB
+  191/200 multistep-010 ok=False peak=5.48GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.9389,
+  "argument_acc": 0.8992,
+  "schema_validity": 1.0,
+  "no_tool_precision": 0.931,
+  "no_tool_recall": 0.8852,
+  "multistep_success": 0.15,
+  "task_success": 0.82,
+  "latency_median_s": 4.798,
+  "latency_p90_s": 5.684,
+  "harness_retries": 0,
+  "errors": {
+    "wrong_arguments": 8,
+    "called_tool_when_not_needed": 7,
+    "stopped_after_2_steps": 7,
+    "stopped_after_0_steps": 7,
+    "missed_tool_call": 4,
+    "step1_wrong_arguments": 2,
+    "step0_wrong_tool": 1
+  },
+  "run": "v2/lora_basic",
+  "condition": "basic",
+  "adapter": "adapters/r8_l4_v2",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.48
+}
+[watchdog] done status=ok rc=0 wall=1111s peak_rss=2.57GB min_avail=1.47GB paused=0s
+== eval lora_harness (harness) 00:23:07
+[v2/lora_harness] 0 done, 200 to go
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 5511.57it/s]
+  1/200 single-000 ok=True peak=5.29GB
+  11/200 single-010 ok=True peak=5.36GB
+  21/200 single-020 ok=True peak=5.36GB
+  31/200 single-030 ok=True peak=5.37GB
+  41/200 single-040 ok=True peak=5.37GB
+  51/200 single-050 ok=True peak=5.37GB
+  61/200 args-000 ok=True peak=5.37GB
+  71/200 args-010 ok=True peak=5.37GB
+  81/200 args-020 ok=True peak=5.37GB
+  91/200 args-030 ok=True peak=5.37GB
+  101/200 no_tool-000 ok=True peak=5.37GB
+  111/200 no_tool-010 ok=True peak=5.37GB
+  121/200 no_tool-020 ok=True peak=5.37GB
+  131/200 ambiguous-000 ok=True peak=5.37GB
+  141/200 ambiguous-010 ok=False peak=5.37GB
+  151/200 ambiguous-020 ok=True peak=5.37GB
+  161/200 recovery-005 ok=True peak=5.45GB
+  171/200 recovery-015 ok=True peak=5.45GB
+  181/200 multistep-000 ok=False peak=5.45GB
+  191/200 multistep-010 ok=False peak=5.48GB
+{
+  "n": 200,
+  "tool_selection_acc": 0.9389,
+  "argument_acc": 0.8992,
+  "schema_validity": 1.0,
+  "no_tool_precision": 0.931,
+  "no_tool_recall": 0.8852,
+  "multistep_success": 0.15,
+  "task_success": 0.82,
+  "latency_median_s": 4.796,
+  "latency_p90_s": 5.653,
+  "harness_retries": 1,
+  "errors": {
+    "wrong_arguments": 8,
+    "called_tool_when_not_needed": 7,
+    "stopped_after_2_steps": 7,
+    "stopped_after_0_steps": 7,
+    "missed_tool_call": 4,
+    "step1_wrong_arguments": 2,
+    "step0_wrong_tool": 1
+  },
+  "run": "v2/lora_harness",
+  "condition": "harness",
+  "adapter": "adapters/r8_l4_v2",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.48
+}
+[watchdog] done status=ok rc=0 wall=1118s peak_rss=0.64GB min_avail=1.41GB paused=0s
+# Results
+
+Test set (v2): 200 cases, **200 unique prompts** (primary numbers below use the unique set; full-set numbers in parentheses). Greedy decoding, max 256 new tokens, thinking disabled, identical tools and system prompt in every run.
+
+| Metric | Base + basic prompt | Base + few-shot | Base + schema harness | LoRA + basic prompt | LoRA + schema harness |
+|---|---|---|---|---|---|
+| Task success | 68.5% (68.5%) | 77.5% (77.5%) | 68.5% (68.5%) | 82.0% (82.0%) | 82.0% (82.0%) |
+| Tool selection acc. | 80.0% (80.0%) | 88.9% (88.9%) | 78.3% (78.3%) | 93.9% (93.9%) | 93.9% (93.9%) |
+| Argument acc. | 76.5% (76.5%) | 81.5% (81.5%) | 76.5% (76.5%) | 89.9% (89.9%) | 89.9% (89.9%) |
+| Schema validity | 98.3% (98.3%) | 100.0% (100.0%) | 100.0% (100.0%) | 100.0% (100.0%) | 100.0% (100.0%) |
+| No-tool precision | 70.5% (70.5%) | 78.9% (78.9%) | 67.2% (67.2%) | 93.1% (93.1%) | 93.1% (93.1%) |
+| No-tool recall | 70.5% (70.5%) | 91.8% (91.8%) | 70.5% (70.5%) | 88.5% (88.5%) | 88.5% (88.5%) |
+| Multi-step success | 15.0% (15.0%) | 10.0% (10.0%) | 15.0% (15.0%) | 15.0% (15.0%) | 15.0% (15.0%) |
+| Median latency (s) | 4.80 | 5.31 | 4.70 | 4.80 | 4.80 |
+
+## Task success by category (unique prompts)
+
+| Category | n | Base + basic prompt | Base + few-shot | Base + schema harness | LoRA + basic prompt | LoRA + schema harness |
+|---|---|---|---|---|---|---|
+| category=ambiguous | 25 | 28.0% | 84.0% | 28.0% | 72.0% | 72.0% |
+| category=args | 40 | 97.5% | 97.5% | 97.5% | 97.5% | 97.5% |
+| category=multistep | 20 | 15.0% | 10.0% | 15.0% | 15.0% | 15.0% |
+| category=no_tool | 30 | 100.0% | 96.7% | 100.0% | 100.0% | 100.0% |
+| category=recovery | 25 | 28.0% | 40.0% | 28.0% | 100.0% | 100.0% |
+| category=single | 60 | 85.0% | 90.0% | 85.0% | 81.7% | 81.7% |
+| split=iid_template | 68 | 67.7% | 70.6% | 67.7% | 75.0% | 75.0% |
+| split=ood | 69 | 73.9% | 78.3% | 73.9% | 82.6% | 82.6% |
+| split=test_pool | 55 | 67.3% | 90.9% | 67.3% | 87.3% | 87.3% |
+| split=unseen_error | 8 | 37.5% | 37.5% | 37.5% | 100.0% | 100.0% |
+
+## Post-hoc diagnostics (unique prompts)
+
+Multi-step answer correct: the final reply contains the right number, whether or not every required tool was called (the strict metric also requires `calculate` for arithmetic, as the system prompt instructs). Announced without call: the reply says "let me / I'll …" but emits no tool call, on prompts where a tool or clarification was expected.
+
+| Run | Multi-step success (strict) | Multi-step answer correct (lenient) | Announced without call |
+|---|---|---|---|
+| Base + basic prompt | 15.0% | 45.0% | 21 |
+| Base + few-shot | 10.0% | 60.0% | 15 |
+| Base + schema harness | 15.0% | 45.0% | 24 |
+| LoRA + basic prompt | 15.0% | 35.0% | 7 |
+| LoRA + schema harness | 15.0% | 35.0% | 7 |
+
+## Error types (unique prompts)
+
+- **Base + basic prompt**: called_tool_when_not_needed 18, missed_tool_call 18, wrong_arguments 7, stopped_after_2_steps 7, stopped_after_0_steps 6, schema_error 3, stopped_after_1_steps 2, step0_wrong_tool 1, step1_wrong_arguments 1
+- **Base + few-shot**: missed_tool_call 15, wrong_arguments 7, stopped_after_2_steps 6, called_tool_when_not_needed 5, stopped_after_1_steps 5, stopped_after_0_steps 5, step0_wrong_tool 1, step1_wrong_arguments 1
+- **Base + schema harness**: missed_tool_call 21, called_tool_when_not_needed 18, wrong_arguments 7, stopped_after_2_steps 7, stopped_after_0_steps 6, stopped_after_1_steps 2, step0_wrong_tool 1, step1_wrong_arguments 1
+- **LoRA + basic prompt**: wrong_arguments 8, called_tool_when_not_needed 7, stopped_after_2_steps 7, stopped_after_0_steps 7, missed_tool_call 4, step1_wrong_arguments 2, step0_wrong_tool 1
+- **LoRA + schema harness**: wrong_arguments 8, called_tool_when_not_needed 7, stopped_after_2_steps 7, stopped_after_0_steps 7, missed_tool_call 4, step1_wrong_arguments 2, step0_wrong_tool 1
+
+## Paired comparison on task success (unique prompts)
+
+| A → B | Purpose | A | B | B-only wins | A-only wins | McNemar p | Δ 95% bootstrap CI |
+|---|---|---|---|---|---|---|---|
+| base_harness → lora_harness | Isolates fine-tuning (same harness) | 68.5% | 82.0% | 33 | 6 | 1.4e-05 | [+7.5, +19.5] pp |
+| base_basic → lora_basic | Same basic prompt | 68.5% | 82.0% | 33 | 6 | 1.4e-05 | [+7.5, +19.5] pp |
+| base_fewshot → lora_basic | Few-shot prompting vs fine-tuning | 77.5% | 82.0% | 19 | 10 | 0.14 | [-1.0, +9.5] pp |
+== ALL DONE 00:41:47

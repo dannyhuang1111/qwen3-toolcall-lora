@@ -1,0 +1,74 @@
+{
+  "n": 200,
+  "tool_selection_acc": 0.9889,
+  "argument_acc": 0.9748,
+  "schema_validity": 1.0,
+  "no_tool_precision": 0.9836,
+  "no_tool_recall": 0.9836,
+  "multistep_success": 0.3,
+  "task_success": 0.91,
+  "latency_median_s": 4.751,
+  "latency_p90_s": 5.604,
+  "harness_retries": 0,
+  "breakdown": {
+    "category=ambiguous": {
+      "n": 25,
+      "task_success": 1.0
+    },
+    "category=args": {
+      "n": 40,
+      "task_success": 1.0
+    },
+    "category=multistep": {
+      "n": 20,
+      "task_success": 0.3
+    },
+    "category=no_tool": {
+      "n": 30,
+      "task_success": 1.0
+    },
+    "category=recovery": {
+      "n": 25,
+      "task_success": 0.96
+    },
+    "category=single": {
+      "n": 60,
+      "task_success": 0.95
+    },
+    "split=iid_template": {
+      "n": 68,
+      "task_success": 0.9118
+    },
+    "split=ood": {
+      "n": 69,
+      "task_success": 0.8261
+    },
+    "split=test_pool": {
+      "n": 55,
+      "task_success": 1.0
+    },
+    "split=unseen_error": {
+      "n": 8,
+      "task_success": 1.0
+    }
+  },
+  "errors": {
+    "stopped_after_0_steps": 8,
+    "wrong_arguments": 2,
+    "stopped_after_2_steps": 2,
+    "missed_tool_call": 1,
+    "called_tool_when_not_needed": 1,
+    "stopped_after_1_steps": 1,
+    "step0_wrong_tool": 1,
+    "final_answer_wrong": 1,
+    "step0_wrong_arguments": 1
+  },
+  "run": "v2/sens_iter150_basic",
+  "condition": "basic",
+  "adapter": "adapters/r8_l4_v2_iter150",
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "max_tokens": 256,
+  "decoding": "greedy",
+  "enable_thinking": false,
+  "mlx_peak_memory_gb_this_session": 5.47
+}
