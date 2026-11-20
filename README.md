@@ -53,6 +53,17 @@ The pipeline saved checkpoints every 50 iterations. Before any testing, it selec
 
 On the full set, iteration 50 has the *worst* loss of the four, so the 10-batch estimate was too noisy to rank checkpoints. The final rule selects iteration 200, whose test results had not been looked at. One caveat stands: the rule was changed after other test results were seen, so this is not a fully pre-registered result. Iteration 150's higher score is not used as the headline, because it was chosen after it had been tested. A clean result would need a larger validation set and a selection rule fixed in advance.
 
+## Downstream check: a task the adapter was not trained for
+
+The adapter was also replayed offline on a real downstream prompt: the short-answer form-filling prompt of a personal job-application agent, which runs the same base model. The test set was 40 real form questions from that agent's logs, graded against the candidate's own answer sheet. Nothing was submitted. The prompt, questions and outputs contain personal data and are not in this repository.
+
+| | Original agent prompt | Prompt with the candidate's fact sheet |
+|---|---|---|
+| Base Qwen3-8B | 23 / 40 | **34 / 40** |
+| LoRA (this adapter) | 16 / 40 | 33 / 40 |
+
+The adapter fixed none of the base model's errors and broke 7. Its main failure was answering English form fields in Chinese (the agent's prompt is written in Chinese). It also replied "Student Pass" or "6" to yes/no questions. Tool-calling fine-tuning gave **negative transfer** to this neighbouring task. The dominant factor was missing context: both models invented an e-mail address and experience years until the prompt supplied the facts. Changing the prompt was worth +11 questions; changing the model was worth −7 to −1.
+
 ## Two rounds, and why the first one was too optimistic
 
 The first round (v1, kept in [results/v1/](results/v1/)) reported **73.8% → 94.5%**. Building v2 showed that this overstated the effect:
